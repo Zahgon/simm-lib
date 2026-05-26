@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.engine.margin;
 
 import com.acadiasoft.im.base.margin.ModelMargin;
@@ -32,7 +31,6 @@ import com.acadiasoft.im.schedule.models.ScheduleNotional;
 import com.acadiasoft.im.schedule.models.SchedulePv;
 import com.acadiasoft.im.schedule.models.ScheduleSensitivity;
 import com.acadiasoft.im.schedule.models.utils.ScheduleCalculationUtils;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -40,33 +38,17 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- *
  * @author alec.stewart
  */
 public class ScheduleMargin extends ModelMargin {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  private ScheduleMargin(BigDecimal margin, List<SiloMargin> children) {
-    super(ImModelClass.SCHEDULE, margin, children);
-  }
+    private ScheduleMargin(BigDecimal margin, List<SiloMargin> children) {
+        super(ImModelClass.SCHEDULE, margin, children);
+    }
 
-  public static ScheduleMargin calculate(List<ScheduleSensitivity> sensitivities, ScheduleConfig config) {
-    List<ScheduleProductMargin> products = ListUtils.groupBy(sensitivities, ScheduleIdentifier::getScheduleProductClass).entrySet().stream()
-        .map(entry -> ScheduleProductMargin.calculate(entry.getKey(), entry.getValue(), config)).collect(Collectors.toList());
-    List<ScheduleNotional> notionals = products.stream() //
-        .map(ScheduleProductMargin::getNettedTrades) //
-        .flatMap(Collection::stream) //
-        .map(ScheduleTradeMargin::getNettedNotional) //
-        .collect(Collectors.toList());
-    BigDecimal grossIm = ScheduleCalculationUtils.calculateGrossIm(notionals, config.fxRate());
-    List<SchedulePv> pvs = products.stream() //
-        .map(ScheduleProductMargin::getNettedTrades) //
-        .flatMap(Collection::stream) //
-        .map(ScheduleTradeMargin::getNettedPv) //
-        .collect(Collectors.toList());
-    BigDecimal ngr = (config.useConfiguredNgr()) ? config.netGrossRate() : ScheduleCalculationUtils.calculateNgr(pvs, config.fxRate());
-    return new ScheduleMargin(ScheduleCalculationUtils.calculateMargin(grossIm, ngr), new ArrayList<>(products));
-  }
-
+    public static ScheduleMargin calculate(List<ScheduleSensitivity> sensitivities, ScheduleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

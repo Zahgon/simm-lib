@@ -19,43 +19,37 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
 
 public class DefaultIdentifier implements MarginIdentifier {
 
-  private static final long serialVersionUID = 1L;
-  protected final String label;
+    private static final long serialVersionUID = 1L;
 
-  public DefaultIdentifier(String label) {
-    this.label = label;
-  }
+    protected final String label;
 
-  @Override
-  public String getMarginIdentifier() {
-    return label;
-  }
-
-  @Override
-  public boolean equals(Object obj) {
-    if (!(obj instanceof DefaultIdentifier)) {
-      return false;
-    } else {
-      DefaultIdentifier id = (DefaultIdentifier) obj;
-      return id.label.equalsIgnoreCase(this.label);
+    public DefaultIdentifier(String label) {
+        this.label = label;
     }
-  }
 
-  @Override
-  public int hashCode() {
-    return this.label.hashCode();
-  }
+    @Override
+    public String getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String toString() {
-    return label;
-  }
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

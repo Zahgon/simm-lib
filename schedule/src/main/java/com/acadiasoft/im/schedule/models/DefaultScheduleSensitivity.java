@@ -19,93 +19,91 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models;
 
 import com.acadiasoft.im.base.fx.FxRate;
-
 import java.math.BigDecimal;
 
 public class DefaultScheduleSensitivity extends DefaultScheduleIdentifier implements ScheduleSensitivity {
 
-  private static final long serialVersionUID = 1L;
-  private final String tradeNotional;
-  private final String tradeCurrency;
-  private final String amount;
-  private final String amountCurrency;
-  private final String amountUsd;
+    private static final long serialVersionUID = 1L;
 
-  public DefaultScheduleSensitivity(ScheduleIdentifier identifier, BigDecimal amountUsd) {
-    super(identifier, identifier.getRiskType());
-    this.amount = amountUsd.toPlainString();
-    this.amountCurrency = FxRate.USD;
-    this.amountUsd = amountUsd.toPlainString();
-    this.tradeNotional = null;
-    this.tradeCurrency = null;
-  }
+    private final String tradeNotional;
 
-  public DefaultScheduleSensitivity(ScheduleIdentifier identifier, String tradeNotional, String tradeCurrency, BigDecimal amountUsd) {
-    super(identifier, identifier.getRiskType());
-    this.amount = amountUsd.toPlainString();
-    this.amountCurrency = FxRate.USD;
-    this.amountUsd = amountUsd.toPlainString();
-    this.tradeNotional = tradeNotional;
-    this.tradeCurrency = tradeCurrency;
-  }
+    private final String tradeCurrency;
 
-  public DefaultScheduleSensitivity(String tradeId, String productClass, String riskType, String valuationDate, String endDate, String amount, String amountCurrency,
-      String amountUsd) {
-    // set up the identifier and check to make sure values are valid
-    super(tradeId, productClass, riskType, valuationDate, endDate);
-    checkScheduleIdentifier(tradeId, productClass, riskType, valuationDate, endDate);
+    private final String amount;
 
-    // set the currency amount
-    checkCurrencyAmount(amount, amountCurrency);
-    this.amount = amount;
-    this.amountCurrency = amountCurrency;
-    this.amountUsd = amountUsd;
-    this.tradeNotional = null;
-    this.tradeCurrency = null;
-  }
+    private final String amountCurrency;
 
-  public DefaultScheduleSensitivity(String tradeId, String tradeNotional, String tradeCurrency, String productClass, String riskType, String valuationDate, String endDate,
-      String amount, String amountCurrency, String amountUsd) {
-    // set up the identifier and check to make sure values are valid
-    super(tradeId, productClass, riskType, valuationDate, endDate);
-    checkScheduleIdentifier(tradeId, productClass, riskType, valuationDate, endDate);
+    private final String amountUsd;
 
-    // set the currency amount
-    checkCurrencyAmount(amount, amountCurrency);
-    this.amount = amount;
-    this.amountCurrency = amountCurrency;
-    this.amountUsd = amountUsd;
-    this.tradeNotional = tradeNotional;
-    this.tradeCurrency = tradeCurrency;
-  }
+    public DefaultScheduleSensitivity(ScheduleIdentifier identifier, BigDecimal amountUsd) {
+        super(identifier, identifier.getRiskType());
+        this.amount = amountUsd.toPlainString();
+        this.amountCurrency = FxRate.USD;
+        this.amountUsd = amountUsd.toPlainString();
+        this.tradeNotional = null;
+        this.tradeCurrency = null;
+    }
 
-  @Override
-  public String getTradeNotionalAsString() {
-    return tradeNotional;
-  }
+    public DefaultScheduleSensitivity(ScheduleIdentifier identifier, String tradeNotional, String tradeCurrency, BigDecimal amountUsd) {
+        super(identifier, identifier.getRiskType());
+        this.amount = amountUsd.toPlainString();
+        this.amountCurrency = FxRate.USD;
+        this.amountUsd = amountUsd.toPlainString();
+        this.tradeNotional = tradeNotional;
+        this.tradeCurrency = tradeCurrency;
+    }
 
-  @Override
-  public String getTradeCurrency() {
-    return tradeCurrency;
-  }
+    public DefaultScheduleSensitivity(String tradeId, String productClass, String riskType, String valuationDate, String endDate, String amount, String amountCurrency, String amountUsd) {
+        // set up the identifier and check to make sure values are valid
+        super(tradeId, productClass, riskType, valuationDate, endDate);
+        checkScheduleIdentifier(tradeId, productClass, riskType, valuationDate, endDate);
+        // set the currency amount
+        checkCurrencyAmount(amount, amountCurrency);
+        this.amount = amount;
+        this.amountCurrency = amountCurrency;
+        this.amountUsd = amountUsd;
+        this.tradeNotional = null;
+        this.tradeCurrency = null;
+    }
 
-  @Override
-  public String getAmountAsString() {
-    return amount;
-  }
+    public DefaultScheduleSensitivity(String tradeId, String tradeNotional, String tradeCurrency, String productClass, String riskType, String valuationDate, String endDate, String amount, String amountCurrency, String amountUsd) {
+        // set up the identifier and check to make sure values are valid
+        super(tradeId, productClass, riskType, valuationDate, endDate);
+        checkScheduleIdentifier(tradeId, productClass, riskType, valuationDate, endDate);
+        // set the currency amount
+        checkCurrencyAmount(amount, amountCurrency);
+        this.amount = amount;
+        this.amountCurrency = amountCurrency;
+        this.amountUsd = amountUsd;
+        this.tradeNotional = tradeNotional;
+        this.tradeCurrency = tradeCurrency;
+    }
 
-  @Override
-  public String getAmountCurrency() {
-    return amountCurrency;
-  }
+    @Override
+    public String getTradeNotionalAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String getAmountUsdAsString() {
-    return amountUsd;
-  }
+    @Override
+    public String getTradeCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String getAmountAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getAmountCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getAmountUsdAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

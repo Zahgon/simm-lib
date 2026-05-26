@@ -19,11 +19,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.engine.margin;
 
 import static com.acadiasoft.im.schedule.models.imtree.identifiers.ScheduleTradeClass.determineWeightingClass;
-
 import com.acadiasoft.im.base.margin.SiloMargin;
 import com.acadiasoft.im.base.util.ListUtils;
 import com.acadiasoft.im.schedule.config.ScheduleConfig;
@@ -33,7 +31,6 @@ import com.acadiasoft.im.schedule.models.SchedulePv;
 import com.acadiasoft.im.schedule.models.ScheduleSensitivity;
 import com.acadiasoft.im.schedule.models.imtree.identifiers.ScheduleProductClass;
 import com.acadiasoft.im.schedule.models.utils.ScheduleCalculationUtils;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,27 +39,22 @@ import java.util.stream.Collectors;
 
 public class ScheduleProductMargin extends SiloMargin {
 
-  private static final long serialVersionUID = 1L;
-  private static final String LEVEL = "3.Silo";
-  private final List<ScheduleTradeMargin> nettedTrades;
+    private static final long serialVersionUID = 1L;
 
-  private ScheduleProductMargin(ScheduleProductClass identifier, BigDecimal margin, List<ScheduleTradeMargin> nettedTrades) {
-    super(LEVEL, identifier, margin, Collections.emptyList());
-    this.nettedTrades = nettedTrades;
-  }
+    private static final String LEVEL = "3.Silo";
 
-  public static ScheduleProductMargin calculate(ScheduleProductClass productClass, List<ScheduleSensitivity> sensitivities, ScheduleConfig config) {
-    List<ScheduleTradeMargin> trades = ListUtils.groupBy(sensitivities, ScheduleIdentifier::getScheduleTradeIdentifier).entrySet().stream()
-        .map(entry -> ScheduleTradeMargin.calculate(determineWeightingClass(entry.getKey()), entry.getValue(), config))//
-        .collect(Collectors.toList());
-    List<ScheduleNotional> notionals = trades.stream().map(ScheduleTradeMargin::getNettedNotional).collect(Collectors.toList());
-    BigDecimal grossIm = ScheduleCalculationUtils.calculateGrossIm(notionals, config.fxRate());
-    List<SchedulePv> pvs = trades.stream().map(ScheduleTradeMargin::getNettedPv).collect(Collectors.toList());
-    BigDecimal ngr = (config.useConfiguredNgr()) ? config.netGrossRate() : ScheduleCalculationUtils.calculateNgr(pvs, config.fxRate());
-    return new ScheduleProductMargin(productClass, ScheduleCalculationUtils.calculateMargin(grossIm, ngr), trades);
-  }
+    private final List<ScheduleTradeMargin> nettedTrades;
 
-  public List<ScheduleTradeMargin> getNettedTrades() {
-    return new ArrayList<>(nettedTrades);
-  }
+    private ScheduleProductMargin(ScheduleProductClass identifier, BigDecimal margin, List<ScheduleTradeMargin> nettedTrades) {
+        super(LEVEL, identifier, margin, Collections.emptyList());
+        this.nettedTrades = nettedTrades;
+    }
+
+    public static ScheduleProductMargin calculate(ScheduleProductClass productClass, List<ScheduleSensitivity> sensitivities, ScheduleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<ScheduleTradeMargin> getNettedTrades() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simmple.config;
 
 import com.acadiasoft.im.schedule.config.ScheduleConfig;
@@ -27,14 +26,13 @@ import com.acadiasoft.im.simm.config.SimmConfig;
 
 public interface SimmpleConfig extends ScheduleConfig, SimmConfig {
 
-  static SimmpleConfigBuilder Builder() {
-    return new DefaultSimmpleConfigBuilder();
-  }
+    static SimmpleConfigBuilder Builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  String resultCurrency();
+    String resultCurrency();
 
-  ImRole imRole();
+    ImRole imRole();
 
-  SimmpleCalculationType simmpleCalculationType();
-
+    SimmpleCalculationType simmpleCalculationType();
 }

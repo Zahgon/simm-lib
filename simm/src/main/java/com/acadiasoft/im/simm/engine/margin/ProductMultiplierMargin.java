@@ -19,29 +19,26 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine.margin;
 
 import com.acadiasoft.im.base.margin.GroupMargin;
 import com.acadiasoft.im.simm.model.ProductMultiplier;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubClass;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
-
 import java.math.BigDecimal;
 import java.util.Collections;
 
 public class ProductMultiplierMargin extends GroupMargin {
 
-  private static final long serialVersionUID = 1L;
-  private static final String LEVEL = "4.ProductMultiplier";
+    private static final long serialVersionUID = 1L;
 
-  private ProductMultiplierMargin(AddOnSubClass addOnSubClass, BigDecimal margin) {
-    super(LEVEL, addOnSubClass, margin, Collections.emptyList());
-  }
+    private static final String LEVEL = "4.ProductMultiplier";
 
-  public static ProductMultiplierMargin calculate(ProductMultiplier multiplier, ProductMargin margin) {
-    AddOnSubClass subClass = AddOnSubClass.determineAddOnSubClass(AddOnSubType.PRODUCT_MULTIPLIER, multiplier.getQualifier());
-    return new ProductMultiplierMargin(subClass, margin.getMargin().multiply(multiplier.getMultiplier()));
-  }
+    private ProductMultiplierMargin(AddOnSubClass addOnSubClass, BigDecimal margin) {
+        super(LEVEL, addOnSubClass, margin, Collections.emptyList());
+    }
 
+    public static ProductMultiplierMargin calculate(ProductMultiplier multiplier, ProductMargin margin) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

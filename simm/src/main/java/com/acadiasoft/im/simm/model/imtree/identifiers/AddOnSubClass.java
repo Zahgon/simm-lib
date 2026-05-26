@@ -19,46 +19,43 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.identifiers.GroupClass;
 
 public class AddOnSubClass extends GroupClass {
 
-  private static final long serialVersionUID = 1L;
-  private final AddOnSubType type;
-  private final String name;
+    private static final long serialVersionUID = 1L;
 
-  private AddOnSubClass(AddOnSubType type, String name) {
-    super(name);
-    this.type = type;
-    this.name = name;
-  }
+    private final AddOnSubType type;
 
-  public AddOnSubType getType() {
-    return type;
-  }
+    private final String name;
 
-  public String getName() {
-    return name;
-  }
+    private AddOnSubClass(AddOnSubType type, String name) {
+        super(name);
+        this.type = type;
+        this.name = name;
+    }
 
-  public static AddOnSubClass determineAddOnSubClass(AddOnSubType type, String name) {
-    return new AddOnSubClass(type, name);
-  }
+    public AddOnSubType getType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean equals(Object obj) {
-    if (!(obj instanceof AddOnSubClass))
-      return false;
-    AddOnSubClass other = (AddOnSubClass) obj;
-    return type.equals(other.getType()) && name.equalsIgnoreCase(other.getName());
-  }
+    public String getName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int hashCode() {
-    return type.hashCode() + 7 * name.hashCode();
-  }
+    public static AddOnSubClass determineAddOnSubClass(AddOnSubType type, String name) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

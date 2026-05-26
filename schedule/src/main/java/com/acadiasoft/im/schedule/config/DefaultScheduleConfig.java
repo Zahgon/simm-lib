@@ -19,37 +19,37 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.config;
 
 import com.acadiasoft.im.base.fx.FxRate;
-
 import java.math.BigDecimal;
 
 public class DefaultScheduleConfig implements ScheduleConfig {
 
-  private final FxRate fxRate;
-  private final ScheduleCalculationType calculationType;
-  private final BigDecimal ngr;
+    private final FxRate fxRate;
 
-  public DefaultScheduleConfig(ScheduleConfigBuilder builder) {
-    this.fxRate = builder.fxRate();
-    this.calculationType = builder.scheduleCalculationType();
-    this.ngr = builder.netGrossRate();
-  }
+    private final ScheduleCalculationType calculationType;
 
-  @Override
-  public FxRate fxRate() {
-    return fxRate;
-  }
+    private final BigDecimal ngr;
 
-  @Override
-  public ScheduleCalculationType scheduleCalculationType() {
-    return calculationType;
-  }
+    public DefaultScheduleConfig(ScheduleConfigBuilder builder) {
+        this.fxRate = builder.fxRate();
+        this.calculationType = builder.scheduleCalculationType();
+        this.ngr = builder.netGrossRate();
+    }
 
-  @Override
-  public BigDecimal netGrossRate() {
-    return ngr;
-  }
+    @Override
+    public FxRate fxRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ScheduleCalculationType scheduleCalculationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal netGrossRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

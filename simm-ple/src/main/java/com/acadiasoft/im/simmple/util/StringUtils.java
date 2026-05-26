@@ -4,15 +4,7 @@ import java.util.List;
 
 public class StringUtils {
 
-  public static boolean containsIgnoreCase(List<String> stringList, String s) {
-    if (stringList != null && !stringList.isEmpty()) {
-      for (String string : stringList) {
-        if (string != null && string.equalsIgnoreCase(s)) {
-          return true;
-        }
-      }
+    public static boolean containsIgnoreCase(List<String> stringList, String s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return false;
-  }
-
 }

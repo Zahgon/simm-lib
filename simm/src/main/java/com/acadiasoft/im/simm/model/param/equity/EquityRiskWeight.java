@@ -19,64 +19,60 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.equity;
 
 import com.acadiasoft.im.simm.model.SensitivityIdentifier;
 import com.acadiasoft.im.simm.model.imtree.identifiers.BucketType;
 import com.acadiasoft.im.simm.model.param.SimmRiskWeight;
-
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class EquityRiskWeight implements SimmRiskWeight {
 
-  private static final Map<BucketType, BigDecimal> WEIGHTS = new HashMap<>();
-  private static final Map<BucketType, BigDecimal> VEGA_WEIGHTS = new HashMap<>();
+    private static final Map<BucketType, BigDecimal> WEIGHTS = new HashMap<>();
 
-  static {
-    WEIGHTS.put(BucketType.EQ1, new BigDecimal("26"));
-    WEIGHTS.put(BucketType.EQ2, new BigDecimal("28"));
-    WEIGHTS.put(BucketType.EQ3, new BigDecimal("34"));
-    WEIGHTS.put(BucketType.EQ4, new BigDecimal("28"));
-    WEIGHTS.put(BucketType.EQ5, new BigDecimal("23"));
-    WEIGHTS.put(BucketType.EQ6, new BigDecimal("25"));
-    WEIGHTS.put(BucketType.EQ7, new BigDecimal("29"));
-    WEIGHTS.put(BucketType.EQ8, new BigDecimal("27"));
-    WEIGHTS.put(BucketType.EQ9, new BigDecimal("32"));
-    WEIGHTS.put(BucketType.EQ10, new BigDecimal("32"));
-    WEIGHTS.put(BucketType.EQ11, new BigDecimal("18"));
-    WEIGHTS.put(BucketType.EQ12, new BigDecimal("18"));
-    WEIGHTS.put(BucketType.EQRESIDUAL, new BigDecimal("34"));
+    private static final Map<BucketType, BigDecimal> VEGA_WEIGHTS = new HashMap<>();
 
-    VEGA_WEIGHTS.put(BucketType.EQ1, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ2, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ3, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ4, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ5, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ6, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ7, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ8, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ9, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ10, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ11, new BigDecimal("0.45"));
-    VEGA_WEIGHTS.put(BucketType.EQ12, new BigDecimal("0.96"));
-    VEGA_WEIGHTS.put(BucketType.EQRESIDUAL, new BigDecimal("0.45"));
-  }
+    static {
+        WEIGHTS.put(BucketType.EQ1, new BigDecimal("26"));
+        WEIGHTS.put(BucketType.EQ2, new BigDecimal("28"));
+        WEIGHTS.put(BucketType.EQ3, new BigDecimal("34"));
+        WEIGHTS.put(BucketType.EQ4, new BigDecimal("28"));
+        WEIGHTS.put(BucketType.EQ5, new BigDecimal("23"));
+        WEIGHTS.put(BucketType.EQ6, new BigDecimal("25"));
+        WEIGHTS.put(BucketType.EQ7, new BigDecimal("29"));
+        WEIGHTS.put(BucketType.EQ8, new BigDecimal("27"));
+        WEIGHTS.put(BucketType.EQ9, new BigDecimal("32"));
+        WEIGHTS.put(BucketType.EQ10, new BigDecimal("32"));
+        WEIGHTS.put(BucketType.EQ11, new BigDecimal("18"));
+        WEIGHTS.put(BucketType.EQ12, new BigDecimal("18"));
+        WEIGHTS.put(BucketType.EQRESIDUAL, new BigDecimal("34"));
+        VEGA_WEIGHTS.put(BucketType.EQ1, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ2, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ3, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ4, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ5, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ6, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ7, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ8, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ9, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ10, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ11, new BigDecimal("0.45"));
+        VEGA_WEIGHTS.put(BucketType.EQ12, new BigDecimal("0.96"));
+        VEGA_WEIGHTS.put(BucketType.EQRESIDUAL, new BigDecimal("0.45"));
+    }
 
-  @Override
-  public BigDecimal getDeltaRiskWeight(SensitivityIdentifier s) {
-    return WEIGHTS.get(s.getBucketIdentifier().getBucketType());
-  }
+    @Override
+    public BigDecimal getDeltaRiskWeight(SensitivityIdentifier s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigDecimal getVegaRiskWeight(SensitivityIdentifier s) {
-    return VEGA_WEIGHTS.get(s.getBucketIdentifier().getBucketType());
-  }
-
+    @Override
+    public BigDecimal getVegaRiskWeight(SensitivityIdentifier s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

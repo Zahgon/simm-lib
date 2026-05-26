@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.identifiers.BatchClass;
@@ -27,31 +26,26 @@ import org.apache.commons.lang3.StringUtils;
 
 public class SensitivityClass extends BatchClass {
 
-  private static final long serialVersionUID = 1L;
-  public static final SensitivityClass DELTA = new SensitivityClass("Delta");
-  public static final SensitivityClass VEGA = new SensitivityClass("Vega");
-  public static final SensitivityClass CURVATURE = new SensitivityClass("Curvature");
-  public static final SensitivityClass BASECORR = new SensitivityClass("BaseCorr"); // Base Correlation
+    private static final long serialVersionUID = 1L;
 
-  public static final String VEGA_SUFFIX = "Vol";
-  private static final String BAD_RISK_TYPE = "Unknown risk type specified: [%s]";
+    public static final SensitivityClass DELTA = new SensitivityClass("Delta");
 
-  private SensitivityClass(String label) {
-    super(label);
-  }
+    public static final SensitivityClass VEGA = new SensitivityClass("Vega");
 
-  public static SensitivityClass determineByRiskType(String riskType) {
-    if (AddOnSubType.isAddOnSubType(riskType)) {
-      return null; // add on sensitivities do not have a sensitivity type
-    } else if (StringUtils.containsIgnoreCase(riskType, VEGA_SUFFIX)) {
-      return VEGA;
-    } else if (StringUtils.equalsIgnoreCase(riskType, RiskClass.RISK_TYPE_BASE_CORR)) {
-      return BASECORR;
-    } else if (RiskClass.isSimmRiskType(riskType)) {
-      return DELTA;
-    } else {
-      throw new IllegalStateException(String.format(BAD_RISK_TYPE, riskType));
+    public static final SensitivityClass CURVATURE = new SensitivityClass("Curvature");
+
+    // Base Correlation
+    public static final SensitivityClass BASECORR = new SensitivityClass("BaseCorr");
+
+    public static final String VEGA_SUFFIX = "Vol";
+
+    private static final String BAD_RISK_TYPE = "Unknown risk type specified: [%s]";
+
+    private SensitivityClass(String label) {
+        super(label);
     }
-  }
 
+    public static SensitivityClass determineByRiskType(String riskType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

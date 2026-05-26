@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.util;
 
 import java.util.List;
@@ -29,7 +28,7 @@ import java.util.stream.Collectors;
 
 public class ListUtils {
 
-  public static <T, U> Map<T, List<U>> groupBy(List<U> list, Function<U, T> convert) {
-    return list.stream().collect(Collectors.groupingBy(convert, Collectors.toList()));
-  }
+    public static <T, U> Map<T, List<U>> groupBy(List<U> list, Function<U, T> convert) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

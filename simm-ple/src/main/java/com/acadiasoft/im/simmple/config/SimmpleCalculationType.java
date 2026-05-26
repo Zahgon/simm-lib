@@ -19,25 +19,24 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simmple.config;
 
 import com.acadiasoft.im.simmple.model.Crif;
-
 import java.util.function.Predicate;
 
 public enum SimmpleCalculationType {
 
-  SIMM, //
-  SCHEDULE, //
-  BOTH;
+    //
+    SIMM,
+    //
+    SCHEDULE,
+    BOTH;
 
-  public static Predicate<Crif> calculateSimm(SimmpleConfig config) {
-    return crif -> !(config.simmpleCalculationType().equals(SCHEDULE));
-  }
+    public static Predicate<Crif> calculateSimm(SimmpleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Predicate<Crif> calculateSchedule(SimmpleConfig config) {
-    return crif -> !(config.simmpleCalculationType().equals(SIMM));
-  }
-
+    public static Predicate<Crif> calculateSchedule(SimmpleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

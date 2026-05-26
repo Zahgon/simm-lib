@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine.margin;
 
 import com.acadiasoft.im.base.margin.BatchMargin;
@@ -30,7 +29,6 @@ import com.acadiasoft.im.simm.config.SimmConfig;
 import com.acadiasoft.im.simm.model.Sensitivity;
 import com.acadiasoft.im.simm.model.SensitivityIdentifier;
 import com.acadiasoft.im.simm.model.imtree.identifiers.RiskClass;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -41,21 +39,15 @@ import java.util.stream.Collectors;
  */
 public class RiskMargin extends GroupMargin {
 
-  private static final long serialVersionUID = 1L;
-  private static final String LEVEL = "4.RiskClass";
+    private static final long serialVersionUID = 1L;
 
-  private RiskMargin(RiskClass riskClass, BigDecimal margin, List<BatchMargin> marginBySensitivityClass) {
-    super(LEVEL, riskClass, margin, marginBySensitivityClass);
-  }
+    private static final String LEVEL = "4.RiskClass";
 
-  public static RiskMargin calculate(RiskClass riskClass, List<Sensitivity> sensitivities, SimmConfig config) {
-    List<SensitivityMargin> marginBySensitivityClass = ListUtils.groupBy(sensitivities, SensitivityIdentifier::getSensitivityClass).entrySet().stream()
-        .map(entry -> SensitivityMargin.calculate(riskClass, entry.getKey(), entry.getValue(), config)).collect(Collectors.toList());
-    // we sum across the sensitivity margins in the Risk Class to get the total IM for that Risk Class
-    // NOTE: since each Risk Class Margin only has the sensitivities associated with its own risk class, we can do a straight
-    //    sum because all of the base corr sensitivities are in only the Credit Qualifying Risk Class by definition
-    BigDecimal sum = BigDecimalUtils.sum(marginBySensitivityClass, SensitivityMargin::getMargin);
-    return new RiskMargin(riskClass, sum, new ArrayList<>(marginBySensitivityClass));
-  }
+    private RiskMargin(RiskClass riskClass, BigDecimal margin, List<BatchMargin> marginBySensitivityClass) {
+        super(LEVEL, riskClass, margin, marginBySensitivityClass);
+    }
 
+    public static RiskMargin calculate(RiskClass riskClass, List<Sensitivity> sensitivities, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

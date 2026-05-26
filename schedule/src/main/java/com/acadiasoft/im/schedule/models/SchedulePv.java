@@ -19,49 +19,34 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models;
 
 import com.acadiasoft.im.base.fx.FxRate;
 import com.acadiasoft.im.base.model.amount.CurrencyAmount;
 import com.acadiasoft.im.schedule.models.utils.ScheduleRiskType;
-
 import java.math.BigDecimal;
 
 public interface SchedulePv extends ScheduleIdentifier, CurrencyAmount {
 
-  static ScheduleSensitivity of(SchedulePv pv) {
-    return new DefaultScheduleSensitivity(pv.getTradeId(), pv.getProductClass(), ScheduleRiskType.SCHEDULE_PV, pv.getValuationDateAsString(), pv.getEndDateAsString(),
-        pv.getAmountAsString(), pv.getAmountCurrency(), pv.getAmountUsdAsString());
-  }
-
-  String BAD_CALL = "Risk type was not 'PV' as it was expected to be: [%s]";
-
-  default boolean isSchedulePv() {
-    return ScheduleRiskType.SCHEDULE_PV.equalsIgnoreCase(getRiskType());
-  }
-
-  default BigDecimal getPresentValue() {
-    if (getScheduleRiskIdentifier().equals(ScheduleRiskType.PV)) {
-      return getAmount();
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, getRiskType()));
+    static ScheduleSensitivity of(SchedulePv pv) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  default String getPresentValueCurrency() {
-    if (getScheduleRiskIdentifier().equals(ScheduleRiskType.PV)) {
-      return getAmountCurrency();
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, getRiskType()));
-    }
-  }
+    String BAD_CALL = "Risk type was not 'PV' as it was expected to be: [%s]";
 
-  default BigDecimal getPresentValueInUsd(FxRate fx) {
-    if (getScheduleRiskIdentifier().equals(ScheduleRiskType.PV)) {
-      return getAmountUsd(fx);
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, getRiskType()));
+    default boolean isSchedulePv() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    default BigDecimal getPresentValue() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default String getPresentValueCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default BigDecimal getPresentValueInUsd(FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

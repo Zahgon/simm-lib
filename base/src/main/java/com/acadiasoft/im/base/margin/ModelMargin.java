@@ -19,13 +19,11 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.margin;
 
 import com.acadiasoft.im.base.model.imtree.ImTree;
 import com.acadiasoft.im.base.model.imtree.identifiers.ImModelClass;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
@@ -33,46 +31,49 @@ import java.util.List;
 
 public abstract class ModelMargin implements ImTree<ImModelClass, SiloMargin> {
 
-  private static final long serialVersionUID = 1L;
-  private final static String LEVEL = "2.ImModel";
-  private final List<SiloMargin> children = new ArrayList<>();
-  private final BigDecimal margin;
-  private final ImModelClass model;
+    private static final long serialVersionUID = 1L;
 
-  public ModelMargin(ImModelClass model, BigDecimal margin, List<SiloMargin> children) {
-    this.margin = margin;
-    this.model = model;
-    this.children.addAll(children);
-  }
+    private final static String LEVEL = "2.ImModel";
 
-  @Override
-  public ImModelClass getMarginIdentifier() {
-    return model;
-  }
+    private final List<SiloMargin> children = new ArrayList<>();
 
-  @Override
-  public String getIdentifierLabel() {
-    return model.getMarginIdentifier();
-  }
+    private final BigDecimal margin;
 
-  @Override
-  public BigDecimal getMargin() {
-    return margin;
-  }
+    private final ImModelClass model;
 
-  @Override
-  public List<SiloMargin> getChildren() {
-    return new ArrayList<>(children);
-  }
+    public ModelMargin(ImModelClass model, BigDecimal margin, List<SiloMargin> children) {
+        this.margin = margin;
+        this.model = model;
+        this.children.addAll(children);
+    }
 
-  @Override
-  public String getTreeLevel() {
-    return LEVEL;
-  }
+    @Override
+    public ImModelClass getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @JsonIgnore
-  public boolean isMarginZero() {
-    return margin.setScale(0, RoundingMode.UP).equals(BigDecimal.ZERO);
-  }
+    @Override
+    public String getIdentifierLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public BigDecimal getMargin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<SiloMargin> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getTreeLevel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @JsonIgnore
+    public boolean isMarginZero() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,14 +19,12 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models.utils;
 
 import com.acadiasoft.im.base.fx.FxRate;
 import com.acadiasoft.im.base.util.BigDecimalUtils;
 import com.acadiasoft.im.schedule.models.ScheduleNotional;
 import com.acadiasoft.im.schedule.models.SchedulePv;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
@@ -34,36 +32,27 @@ import java.util.function.Function;
 
 public class ScheduleCalculationUtils {
 
-  private static final BigDecimal STRAIGHT_FRACTION = new BigDecimal("0.4");
-  private static final BigDecimal NGR_FRACTION = new BigDecimal("0.6");
+    private static final BigDecimal STRAIGHT_FRACTION = new BigDecimal("0.4");
 
-  public static BigDecimal calculateMargin(BigDecimal grossIm, BigDecimal netGrossRate) {
-    // SCHEDULE_IM = GROSS_IM * (0.4 + (0.6 * NGR))
-    return grossIm.multiply(STRAIGHT_FRACTION.add(NGR_FRACTION.multiply(netGrossRate)));
-  }
+    private static final BigDecimal NGR_FRACTION = new BigDecimal("0.6");
 
-  private static Function<SchedulePv, BigDecimal> getInversePv(FxRate fx) {
-    return pv -> pv.getPresentValueInUsd(fx).negate();
-  }
+    public static BigDecimal calculateMargin(BigDecimal grossIm, BigDecimal netGrossRate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  private static Function<SchedulePv, BigDecimal> getInversePvMaxZero(FxRate fx) {
-    return pv -> pv.getPresentValueInUsd(fx).negate().max(BigDecimal.ZERO);
-  }
+    private static Function<SchedulePv, BigDecimal> getInversePv(FxRate fx) {
+        return pv -> pv.getPresentValueInUsd(fx).negate();
+    }
 
-  public static BigDecimal calculateNgr(List<SchedulePv> pvs, FxRate fx) {
-    // Net_Replacement_Cost = max(0,sum(-MtM))
-    BigDecimal netReplacementCost = BigDecimalUtils.sum(pvs, getInversePv(fx)).max(BigDecimal.ZERO);
-    // Gross_Replacement_Cost = sum(max(0, -MtM))
-    BigDecimal grossReplacementCost = BigDecimalUtils.sum(pvs, getInversePvMaxZero(fx));
-    // now calculate the NGR - if the gross cost is zero we default to 1
-    return (grossReplacementCost.setScale(0, RoundingMode.UP).equals(BigDecimal.ZERO)) ? BigDecimal.ONE
-        : BigDecimalUtils.divideWithPrecision(netReplacementCost, grossReplacementCost);
-  }
+    private static Function<SchedulePv, BigDecimal> getInversePvMaxZero(FxRate fx) {
+        return pv -> pv.getPresentValueInUsd(fx).negate().max(BigDecimal.ZERO);
+    }
 
-  public static BigDecimal calculateGrossIm(List<ScheduleNotional> notionals, FxRate fx) {
-    return notionals.stream() //
-        .map(notional -> notional.getNotionalInUsd(fx).abs()) //
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
-  }
+    public static BigDecimal calculateNgr(List<SchedulePv> pvs, FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static BigDecimal calculateGrossIm(List<ScheduleNotional> notionals, FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

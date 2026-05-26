@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine.margin;
 
 import com.acadiasoft.im.base.margin.GroupMargin;
@@ -28,24 +27,21 @@ import com.acadiasoft.im.simm.config.SimmConfig;
 import com.acadiasoft.im.simm.model.FixedAmount;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubClass;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
-
 import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.List;
 
 public class AddOnFixedMargin extends GroupMargin {
 
-  private static final long serialVersionUID = 1L;
-  private static final String LEVEL = "4.AddOnFixed";
+    private static final long serialVersionUID = 1L;
 
-  private AddOnFixedMargin(AddOnSubClass addOnSubClass, BigDecimal margin) {
-    super(LEVEL, addOnSubClass, margin, Collections.emptyList());
-  }
+    private static final String LEVEL = "4.AddOnFixed";
 
-  public static AddOnFixedMargin calculate(List<FixedAmount> fixed, SimmConfig config) {
-    AddOnSubClass subClass = AddOnSubClass.determineAddOnSubClass(AddOnSubType.FIXED_AMOUNT, AddOnSubType.FIXED_AMOUNT.getMarginIdentifier());
-    BigDecimal fixedAmount = BigDecimalUtils.sum(fixed, f -> f.getAmountUsd(config.fxRate()));
-    return new AddOnFixedMargin(subClass, fixedAmount);
-  }
+    private AddOnFixedMargin(AddOnSubClass addOnSubClass, BigDecimal margin) {
+        super(LEVEL, addOnSubClass, margin, Collections.emptyList());
+    }
 
+    public static AddOnFixedMargin calculate(List<FixedAmount> fixed, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

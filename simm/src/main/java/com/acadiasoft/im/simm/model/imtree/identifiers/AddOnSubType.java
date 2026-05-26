@@ -19,60 +19,56 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public enum AddOnSubType implements MarginIdentifier {
 
-  FIXED_AMOUNT("AddOnFixed"), //
-  NOTIONAL("AddOnNotional"), //
-  NOTIONAL_FACTOR("AddOnFactor"), //
-  PRODUCT_MULTIPLIER("AddOnMultiplier");
+    //
+    FIXED_AMOUNT("AddOnFixed"),
+    //
+    NOTIONAL("AddOnNotional"),
+    //
+    NOTIONAL_FACTOR("AddOnFactor"),
+    PRODUCT_MULTIPLIER("AddOnMultiplier");
 
-  // ADD ON PARAMETER'S RISK TYPES
-  public static final String ADD_ON_FIXED_AMOUNT = "Param_AddOnFixedAmount";
-  public static final String ADD_ON_NOTIONAL = "Notional";
-  public static final String ADD_ON_NOTIONAL_FACTOR = "Param_AddOnNotionalFactor";
-  public static final String ADD_ON_PRODUCT_MULTIPLIER = "Param_ProductClassMultiplier";
-  public static final Supplier<Stream<String>> ADD_ON_TYPES_LIST = () -> Stream.of( //
-      ADD_ON_FIXED_AMOUNT, ADD_ON_NOTIONAL, ADD_ON_NOTIONAL_FACTOR, ADD_ON_PRODUCT_MULTIPLIER //
-  );
+    // ADD ON PARAMETER'S RISK TYPES
+    public static final String ADD_ON_FIXED_AMOUNT = "Param_AddOnFixedAmount";
 
-  private String label;
+    public static final String ADD_ON_NOTIONAL = "Notional";
 
-  AddOnSubType(String label) {
-    this.label = label;
-  }
+    public static final String ADD_ON_NOTIONAL_FACTOR = "Param_AddOnNotionalFactor";
 
-  @Override
-  public String getMarginIdentifier() {
-    return label;
-  }
+    public static final String ADD_ON_PRODUCT_MULTIPLIER = "Param_ProductClassMultiplier";
 
-  public static boolean isAddOnSubType(String riskType) {
-    if (riskType == null) {
-      return false;
+    public static final Supplier<Stream<String>> ADD_ON_TYPES_LIST = () -> //
+    Stream.//
+    of(//
+    ADD_ON_FIXED_AMOUNT, //
+    ADD_ON_NOTIONAL, //
+    ADD_ON_NOTIONAL_FACTOR, //
+    ADD_ON_PRODUCT_MULTIPLIER);
+
+    private String label;
+
+    AddOnSubType(String label) {
+        this.label = label;
     }
-    return ADD_ON_TYPES_LIST.get().anyMatch(riskType::equalsIgnoreCase);
-  }
 
-  public static AddOnSubType determineAddOnType(String riskType) {
-    if (StringUtils.equalsIgnoreCase(ADD_ON_FIXED_AMOUNT, riskType)) {
-      return FIXED_AMOUNT;
-    } else if (StringUtils.equalsIgnoreCase(ADD_ON_NOTIONAL, riskType)) {
-      return NOTIONAL;
-    } else if (StringUtils.equalsIgnoreCase(ADD_ON_NOTIONAL_FACTOR, riskType)) {
-      return NOTIONAL_FACTOR;
-    } else if (StringUtils.equalsIgnoreCase(ADD_ON_PRODUCT_MULTIPLIER, riskType)) {
-      return PRODUCT_MULTIPLIER;
-    } else {
-      throw new RuntimeException("Unknown Add On Risk Type: [" + riskType + "]!");
+    @Override
+    public String getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    public static boolean isAddOnSubType(String riskType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static AddOnSubType determineAddOnType(String riskType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

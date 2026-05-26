@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simmple.config;
 
 import com.acadiasoft.im.base.fx.FxRate;
@@ -27,182 +26,157 @@ import com.acadiasoft.im.base.fx.NoConversionFxRate;
 import com.acadiasoft.im.schedule.config.ScheduleCalculationType;
 import com.acadiasoft.im.simm.config.HoldingPeriod;
 import com.acadiasoft.im.simm.config.SimmCalculationType;
-
 import java.math.BigDecimal;
 
 public class DefaultSimmpleConfigBuilder implements SimmpleConfigBuilder {
 
-  // sets default values for each of the builder options
-  private FxRate fx = new NoConversionFxRate();
-  private HoldingPeriod holdingPeriod = HoldingPeriod.TEN_DAY;
-  private SimmCalculationType simmCalculationType = SimmCalculationType.STANDARD;
-  private String calculationCurrency = FxRate.USD;
-  private String resultCurrency = FxRate.USD;
-  private ImRole imRole = ImRole.PLEDGOR;
-  private boolean useSingleProductClass = false;
-  private boolean countTradesPerLevel = false;
-  private ScheduleCalculationType scheduleCalculationType = ScheduleCalculationType.WITH_PVS;
-  private BigDecimal netGrossRate = BigDecimal.ONE;
-  private SimmpleCalculationType simmpleCalculationType = SimmpleCalculationType.BOTH;
-  private Boolean enableConcentrationThreshold;
+    // sets default values for each of the builder options
+    private FxRate fx = new NoConversionFxRate();
 
-  @Override
-  public SimmpleConfig build() {
-    return new DefaultSimmpleConfig(this);
-  }
+    private HoldingPeriod holdingPeriod = HoldingPeriod.TEN_DAY;
 
-  @Override
-  public SimmpleConfigBuilder fxRate(FxRate fx) {
-    if (fx != null) {
-      this.fx = fx;
+    private SimmCalculationType simmCalculationType = SimmCalculationType.STANDARD;
+
+    private String calculationCurrency = FxRate.USD;
+
+    private String resultCurrency = FxRate.USD;
+
+    private ImRole imRole = ImRole.PLEDGOR;
+
+    private boolean useSingleProductClass = false;
+
+    private boolean countTradesPerLevel = false;
+
+    private ScheduleCalculationType scheduleCalculationType = ScheduleCalculationType.WITH_PVS;
+
+    private BigDecimal netGrossRate = BigDecimal.ONE;
+
+    private SimmpleCalculationType simmpleCalculationType = SimmpleCalculationType.BOTH;
+
+    private Boolean enableConcentrationThreshold;
+
+    @Override
+    public SimmpleConfig build() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder resultCurrency(String resultCurrency) {
-    if (resultCurrency != null) {
-      this.resultCurrency = resultCurrency;
+    @Override
+    public SimmpleConfigBuilder fxRate(FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder imRole(ImRole role) {
-    if (role != null) {
-      this.imRole = role;
+    @Override
+    public SimmpleConfigBuilder resultCurrency(String resultCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder simmpleCalculationType(SimmpleCalculationType simmpleCalculationType) {
-    if (simmpleCalculationType != null) {
-      this.simmpleCalculationType = simmpleCalculationType;
+    @Override
+    public SimmpleConfigBuilder imRole(ImRole role) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder scheduleCalculationType(ScheduleCalculationType type) {
-    if (type != null) {
-      this.scheduleCalculationType = type;
+    @Override
+    public SimmpleConfigBuilder simmpleCalculationType(SimmpleCalculationType simmpleCalculationType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder netGrossRate(BigDecimal ngr) {
-    if (ngr != null) {
-      this.netGrossRate = ngr;
+    @Override
+    public SimmpleConfigBuilder scheduleCalculationType(ScheduleCalculationType type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder holdingPeriod(HoldingPeriod period) {
-    if (period != null) {
-      this.holdingPeriod = period;
+    @Override
+    public SimmpleConfigBuilder netGrossRate(BigDecimal ngr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder simmCalculationType(SimmCalculationType type) {
-    if (type != null) {
-      this.simmCalculationType = type;
+    @Override
+    public SimmpleConfigBuilder holdingPeriod(HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder calculationCurrency(String calculationCurrency) {
-    if (calculationCurrency != null) {
-      this.calculationCurrency = calculationCurrency;
+    @Override
+    public SimmpleConfigBuilder simmCalculationType(SimmCalculationType type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public SimmpleConfigBuilder useSingleProductClass(boolean useSingleProductClass) {
-    this.useSingleProductClass = useSingleProductClass;
-    return this;
-  }
-
-  @Override
-  public SimmpleConfigBuilder countTradesPerLevel(boolean countTradesPerLevel) {
-    this.countTradesPerLevel = countTradesPerLevel;
-    return this;
-  }
-
-  @Override
-  public SimmpleConfigBuilder enableConcentrationThreshold(boolean enableConcentrationThreshold) {
-    this.enableConcentrationThreshold = enableConcentrationThreshold;
-    return this;
-  }
-
-  @Override
-  public String resultCurrency() {
-    return resultCurrency;
-  }
-
-  @Override
-  public ImRole imRole() {
-    return imRole;
-  }
-
-  @Override
-  public SimmpleCalculationType simmpleCalculationType() {
-    return simmpleCalculationType;
-  }
-
-  @Override
-  public FxRate fxRate() {
-    return fx;
-  }
-
-  @Override
-  public ScheduleCalculationType scheduleCalculationType() {
-    return scheduleCalculationType;
-  }
-
-  @Override
-  public BigDecimal netGrossRate() {
-    return netGrossRate;
-  }
-
-  @Override
-  public HoldingPeriod holdingPeriod() {
-    return holdingPeriod;
-  }
-
-  @Override
-  public SimmCalculationType simmCalculationType() {
-    return simmCalculationType;
-  }
-
-  @Override
-  public String calculationCurrency() {
-    return calculationCurrency;
-  }
-
-  @Override
-  public boolean useSingleProductClass() {
-    return useSingleProductClass;
-  }
-
-  @Override
-  public boolean countTradesPerLevel() {
-    return countTradesPerLevel;
-  }
-
-  @Override
-  public boolean enableConcentrationThreshold() {
-    if (this.enableConcentrationThreshold == null) {
-      return holdingPeriod.equals(HoldingPeriod.TEN_DAY);
-    } else {
-      return enableConcentrationThreshold;
+    @Override
+    public SimmpleConfigBuilder calculationCurrency(String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    @Override
+    public SimmpleConfigBuilder useSingleProductClass(boolean useSingleProductClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SimmpleConfigBuilder countTradesPerLevel(boolean countTradesPerLevel) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SimmpleConfigBuilder enableConcentrationThreshold(boolean enableConcentrationThreshold) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String resultCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ImRole imRole() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SimmpleCalculationType simmpleCalculationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public FxRate fxRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public ScheduleCalculationType scheduleCalculationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal netGrossRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public HoldingPeriod holdingPeriod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SimmCalculationType simmCalculationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String calculationCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean useSingleProductClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean countTradesPerLevel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean enableConcentrationThreshold() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

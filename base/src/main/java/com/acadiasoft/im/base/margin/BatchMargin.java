@@ -19,54 +19,55 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.margin;
 
 import com.acadiasoft.im.base.model.imtree.ImTree;
 import com.acadiasoft.im.base.model.imtree.identifiers.BatchClass;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 public abstract class BatchMargin implements ImTree<BatchClass, BundleMargin> {
 
-  private static final long serialVersionUID = 1L;
-  private final String level;
-  private final BigDecimal margin;
-  private final BatchClass batch;
-  private final List<BundleMargin> children = new ArrayList<>();
+    private static final long serialVersionUID = 1L;
 
-  public BatchMargin(String level, BatchClass batch, BigDecimal margin, List<BundleMargin> children) {
-    this.level = level;
-    this.margin = margin;
-    this.batch = batch;
-    this.children.addAll(children);
-  }
+    private final String level;
 
-  @Override
-  public BatchClass getMarginIdentifier() {
-    return batch;
-  }
+    private final BigDecimal margin;
 
-  @Override
-  public String getIdentifierLabel() {
-    return batch.getMarginIdentifier();
-  }
+    private final BatchClass batch;
 
-  @Override
-  public BigDecimal getMargin() {
-    return margin;
-  }
+    private final List<BundleMargin> children = new ArrayList<>();
 
-  @Override
-  public List<BundleMargin> getChildren() {
-    return new ArrayList<>(children);
-  }
+    public BatchMargin(String level, BatchClass batch, BigDecimal margin, List<BundleMargin> children) {
+        this.level = level;
+        this.margin = margin;
+        this.batch = batch;
+        this.children.addAll(children);
+    }
 
-  @Override
-  public String getTreeLevel() {
-    return level;
-  }
+    @Override
+    public BatchClass getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String getIdentifierLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal getMargin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<BundleMargin> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getTreeLevel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

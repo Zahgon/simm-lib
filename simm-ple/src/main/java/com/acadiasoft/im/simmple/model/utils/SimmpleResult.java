@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simmple.model.utils;
 
 import com.acadiasoft.im.base.fx.FxRate;
@@ -28,43 +27,42 @@ import com.acadiasoft.im.base.model.imtree.ImTree;
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
 import com.acadiasoft.im.simmple.config.SimmpleConfig;
 import com.acadiasoft.im.simmple.model.Crif;
-
 import java.io.Serializable;
 
 /**
- *
  * @author alec.stewart
  * @author joe.peterson
- *
  */
 public class SimmpleResult implements Serializable {
 
-  private static final long serialVersionUID = 1L;
-  private final String regulator;
-  private final String currency;
-  private final ConversionImTree tree;
+    private static final long serialVersionUID = 1L;
 
-  @SuppressWarnings("rawtypes")
-  public SimmpleResult(ImTree<? extends MarginIdentifier, ? extends ImTree> tree, String regulator, SimmpleConfig config) {
-    this.tree = new ConversionImTree(tree).convert(config.imRole(), config.fxRate(), FxRate.USD, config.resultCurrency());
-    this.regulator = regulator;
-    this.currency = config.resultCurrency();
-  }
+    private final String regulator;
 
-  public static SimmpleResult empty(SimmpleConfig config) {
-    return new SimmpleResult(BlankImTree.buildTree(), Crif.BLANK_REGULATOR_STRING, config);
-  }
+    private final String currency;
 
-  public String getCurrency() {
-    return currency;
-  }
+    private final ConversionImTree tree;
 
-  public String getRegulator() {
-    return regulator;
-  }
+    @SuppressWarnings("rawtypes")
+    public SimmpleResult(ImTree<? extends MarginIdentifier, ? extends ImTree> tree, String regulator, SimmpleConfig config) {
+        this.tree = new ConversionImTree(tree).convert(config.imRole(), config.fxRate(), FxRate.USD, config.resultCurrency());
+        this.regulator = regulator;
+        this.currency = config.resultCurrency();
+    }
 
-  public ConversionImTree getImTree() {
-    return tree;
-  }
+    public static SimmpleResult empty(SimmpleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public String getCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getRegulator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public ConversionImTree getImTree() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

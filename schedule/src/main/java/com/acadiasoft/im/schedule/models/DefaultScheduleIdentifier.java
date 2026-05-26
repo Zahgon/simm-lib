@@ -19,81 +19,76 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models;
 
 import com.acadiasoft.im.base.model.imtree.identifiers.GroupClass;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.Objects;
 
 public class DefaultScheduleIdentifier extends GroupClass implements ScheduleIdentifier {
 
-  private static final long serialVersionUID = 1L;
-  private final String tradeId;
-  private final String productClass;
-  private final String riskType;
-  private final String valuationDate;
-  private final String endDate;
+    private static final long serialVersionUID = 1L;
 
-  public DefaultScheduleIdentifier(String tradeId, String productClass, String riskType, String valuationDate, String endDate) {
-    super(tradeId);
-    this.tradeId = tradeId;
-    this.productClass = productClass;
-    this.riskType = riskType;
-    this.valuationDate = valuationDate;
-    this.endDate = endDate;
-  }
+    private final String tradeId;
 
-  public DefaultScheduleIdentifier(ScheduleIdentifier identifier, String riskType) {
-    super(identifier.getTradeId());
-    this.tradeId = identifier.getTradeId();
-    this.productClass = identifier.getProductClass();
-    this.riskType = riskType;
-    this.valuationDate = identifier.getValuationDateAsString();
-    this.endDate = identifier.getEndDateAsString();
-  }
+    private final String productClass;
 
-  @Override
-  public String getTradeId() {
-    return tradeId;
-  }
+    private final String riskType;
 
-  @Override
-  public String getProductClass() {
-    return productClass;
-  }
+    private final String valuationDate;
 
-  @Override
-  public String getRiskType() {
-    return riskType;
-  }
+    private final String endDate;
 
-  @Override
-  public String getEndDateAsString() {
-    return endDate;
-  }
+    public DefaultScheduleIdentifier(String tradeId, String productClass, String riskType, String valuationDate, String endDate) {
+        super(tradeId);
+        this.tradeId = tradeId;
+        this.productClass = productClass;
+        this.riskType = riskType;
+        this.valuationDate = valuationDate;
+        this.endDate = endDate;
+    }
 
-  @Override
-  public String getValuationDateAsString() {
-    return valuationDate;
-  }
+    public DefaultScheduleIdentifier(ScheduleIdentifier identifier, String riskType) {
+        super(identifier.getTradeId());
+        this.tradeId = identifier.getTradeId();
+        this.productClass = identifier.getProductClass();
+        this.riskType = riskType;
+        this.valuationDate = identifier.getValuationDateAsString();
+        this.endDate = identifier.getEndDateAsString();
+    }
 
-  @Override
-  public boolean equals(Object other) {
-    if (!(other instanceof DefaultScheduleIdentifier))
-      return false;
-    DefaultScheduleIdentifier id = (DefaultScheduleIdentifier) other;
-    return StringUtils.equalsIgnoreCase(tradeId, id.tradeId) //
-        && StringUtils.equalsIgnoreCase(productClass, id.productClass) //
-        && StringUtils.equalsIgnoreCase(valuationDate, id.valuationDate) //
-        && StringUtils.equalsIgnoreCase(endDate, id.endDate);
-  }
+    @Override
+    public String getTradeId() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int hashCode() {
-    int result = Objects.hashCode(tradeId) + Objects.hashCode(productClass);
-    return result * 11 + Objects.hashCode(valuationDate) + Objects.hashCode(endDate);
-  }
+    @Override
+    public String getProductClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String getRiskType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getEndDateAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getValuationDateAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

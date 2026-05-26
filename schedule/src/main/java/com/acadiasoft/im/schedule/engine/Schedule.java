@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.engine;
 
 import com.acadiasoft.im.base.margin.ModelMargin;
@@ -31,59 +30,45 @@ import com.acadiasoft.im.schedule.engine.margin.ScheduleMargin;
 import com.acadiasoft.im.schedule.models.ScheduleNotional;
 import com.acadiasoft.im.schedule.models.SchedulePv;
 import com.acadiasoft.im.schedule.models.ScheduleSensitivity;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- *
  * @author alec.stewart
  * @author joe.peterson
- *
  */
 public class Schedule {
 
-  // --------------------------- calculation functions -----------------------------
+    // --------------------------- calculation functions -----------------------------
+    public static ModelMargin calculate(List<ScheduleSensitivity> sensitivities, ScheduleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static ModelMargin calculate(List<ScheduleSensitivity> sensitivities, ScheduleConfig config) {
-    return ScheduleMargin.calculate(sensitivities, config);
-  }
+    // --------------------------- legacy functions -----------------------------
+    public static BigDecimal calculate(List<ScheduleNotional> notionals, BigDecimal netGrossRate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  // --------------------------- legacy functions -----------------------------
+    public static BigDecimal calculate(List<ScheduleNotional> notionals, List<SchedulePv> pvs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculate(List<ScheduleNotional> notionals, BigDecimal netGrossRate) {
-    return calculateWithoutPvs(notionals, netGrossRate).getMargin();
-  }
+    @SuppressWarnings("rawtypes")
+    public static ImTree calculateTree(List<ScheduleNotional> notionals, BigDecimal netGrossRate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculate(List<ScheduleNotional> notionals, List<SchedulePv> pvs) {
-    return calculateWithPvs(notionals, pvs).getMargin();
-  }
+    @SuppressWarnings("rawtypes")
+    public static ImTree calculateTree(List<ScheduleNotional> notionals, List<SchedulePv> pvs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("rawtypes")
-  public static ImTree calculateTree(List<ScheduleNotional> notionals, BigDecimal netGrossRate) {
-    return TotalMargin.build(calculateWithoutPvs(notionals, netGrossRate));
-  }
+    public static ModelMargin calculateWithPvs(List<ScheduleNotional> notionals, List<SchedulePv> pvs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @SuppressWarnings("rawtypes")
-  public static ImTree calculateTree(List<ScheduleNotional> notionals, List<SchedulePv> pvs) {
-    return TotalMargin.build(calculateWithPvs(notionals, pvs));
-  }
-
-  public static ModelMargin calculateWithPvs(List<ScheduleNotional> notionals, List<SchedulePv> pvs) {
-    ScheduleConfig config = ScheduleConfig.Builder().build();
-    List<ScheduleSensitivity> sensitivities = notionals.stream().map(ScheduleNotional::of).collect(Collectors.toList());
-    sensitivities.addAll(pvs.stream().map(SchedulePv::of).collect(Collectors.toList()));
-    return ScheduleMargin.calculate(sensitivities, config);
-  }
-
-  public static ModelMargin calculateWithoutPvs(List<ScheduleNotional> notionals, BigDecimal netGrossRate) {
-    ScheduleConfig config = ScheduleConfig.Builder() //
-        .netGrossRate(netGrossRate) //
-        .scheduleCalculationType(ScheduleCalculationType.WITHOUT_PVS) //
-        .build();
-    List<ScheduleSensitivity> sensitivities = notionals.stream().map(ScheduleNotional::of).collect(Collectors.toList());
-    return ScheduleMargin.calculate(sensitivities, config);
-  }
-
+    public static ModelMargin calculateWithoutPvs(List<ScheduleNotional> notionals, BigDecimal netGrossRate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

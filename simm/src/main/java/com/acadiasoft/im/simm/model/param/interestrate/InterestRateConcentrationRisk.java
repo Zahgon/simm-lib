@@ -19,12 +19,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.interestrate;
 
 import com.acadiasoft.im.simm.model.ConcentrationRiskGroup;
 import com.acadiasoft.im.simm.model.param.SimmConcentrationThreshold;
-
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -33,69 +31,49 @@ import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class InterestRateConcentrationRisk implements SimmConcentrationThreshold {
 
-  private static final Map<List<String>, BigDecimal> DELTA_THRESHOLD = new HashMap<>();
-  private static final Map<List<String>, BigDecimal> VEGA_THRESHOLD = new HashMap<>();
+    private static final Map<List<String>, BigDecimal> DELTA_THRESHOLD = new HashMap<>();
 
-  private static final List<String> HIGH_VOL = null;
-  private static final List<String> REGULAR_VOL_WELL_TRADED = Arrays.asList("USD", "EUR", "GBP");
-  private static final List<String> REGULAR_VOL_LESS_TRADED = Arrays.asList("AUD", "CAD", "CHF", "DKK", "HKD", "KRW", "NOK", "NZD", "SEK", "SGD", "TWD");
-  private static final List<String> LOW_VOL = Arrays.asList("JPY");
+    private static final Map<List<String>, BigDecimal> VEGA_THRESHOLD = new HashMap<>();
 
-  static {
-    DELTA_THRESHOLD.put(HIGH_VOL, new BigDecimal("33").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(REGULAR_VOL_WELL_TRADED, new BigDecimal("230").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(REGULAR_VOL_LESS_TRADED, new BigDecimal("44").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(LOW_VOL, new BigDecimal("70").multiply(ConcentrationRiskGroup.MM));
+    private static final List<String> HIGH_VOL = null;
 
-    VEGA_THRESHOLD.put(HIGH_VOL, new BigDecimal("120").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(REGULAR_VOL_WELL_TRADED, new BigDecimal("3300").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(REGULAR_VOL_LESS_TRADED, new BigDecimal("470").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(LOW_VOL, new BigDecimal("570").multiply(ConcentrationRiskGroup.MM));
-  }
+    private static final List<String> REGULAR_VOL_WELL_TRADED = Arrays.asList("USD", "EUR", "GBP");
 
-  @Override
-  public BigDecimal getDeltaThreshold(String currency) {
-    InterestRateCurrencyVolatility vol = InterestRateCurrencyVolatility.get(currency);
-    if (vol.equals(InterestRateCurrencyVolatility.HIGH_VOLATILITY)) {
-      return DELTA_THRESHOLD.get(HIGH_VOL);
-    } else if (vol.equals(InterestRateCurrencyVolatility.REGULAR) && determineWellTraded(currency)) {
-      return DELTA_THRESHOLD.get(REGULAR_VOL_WELL_TRADED);
-    } else if (vol.equals(InterestRateCurrencyVolatility.REGULAR) && !determineWellTraded(currency)) {
-      return DELTA_THRESHOLD.get(REGULAR_VOL_LESS_TRADED);
-    } else if (vol.equals(InterestRateCurrencyVolatility.LOW_VOLATILITY)) {
-      return DELTA_THRESHOLD.get(LOW_VOL);
-    } else {
-      throw new RuntimeException("found currency not in volatility designations: " + currency);
+    private static final List<String> REGULAR_VOL_LESS_TRADED = Arrays.asList("AUD", "CAD", "CHF", "DKK", "HKD", "KRW", "NOK", "NZD", "SEK", "SGD", "TWD");
+
+    private static final List<String> LOW_VOL = Arrays.asList("JPY");
+
+    static {
+        DELTA_THRESHOLD.put(HIGH_VOL, new BigDecimal("33").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(REGULAR_VOL_WELL_TRADED, new BigDecimal("230").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(REGULAR_VOL_LESS_TRADED, new BigDecimal("44").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(LOW_VOL, new BigDecimal("70").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(HIGH_VOL, new BigDecimal("120").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(REGULAR_VOL_WELL_TRADED, new BigDecimal("3300").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(REGULAR_VOL_LESS_TRADED, new BigDecimal("470").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(LOW_VOL, new BigDecimal("570").multiply(ConcentrationRiskGroup.MM));
     }
-  }
 
-  @Override
-  public BigDecimal getVegaThreshold(String currency) {
-    InterestRateCurrencyVolatility vol = InterestRateCurrencyVolatility.get(currency);
-    if (vol.equals(InterestRateCurrencyVolatility.HIGH_VOLATILITY)) {
-      return VEGA_THRESHOLD.get(HIGH_VOL);
-    } else if (vol.equals(InterestRateCurrencyVolatility.REGULAR) && determineWellTraded(currency)) {
-      return VEGA_THRESHOLD.get(REGULAR_VOL_WELL_TRADED);
-    } else if (vol.equals(InterestRateCurrencyVolatility.REGULAR) && !determineWellTraded(currency)) {
-      return VEGA_THRESHOLD.get(REGULAR_VOL_LESS_TRADED);
-    } else if (vol.equals(InterestRateCurrencyVolatility.LOW_VOLATILITY)) {
-      return VEGA_THRESHOLD.get(LOW_VOL);
-    } else {
-      throw new RuntimeException("found currency not in volatility designations: " + currency);
+    @Override
+    public BigDecimal getDeltaThreshold(String currency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  private boolean determineWellTraded(String currency) {
-    if (REGULAR_VOL_WELL_TRADED.contains(currency)) {
-      return true;
-    } else if (REGULAR_VOL_LESS_TRADED.contains(currency)) {
-      return false;
-    } else {
-      throw new RuntimeException("tried to determine if well traded on non-regular volatility currency: " + currency);
+    @Override
+    public BigDecimal getVegaThreshold(String currency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    private boolean determineWellTraded(String currency) {
+        if (REGULAR_VOL_WELL_TRADED.contains(currency)) {
+            return true;
+        } else if (REGULAR_VOL_LESS_TRADED.contains(currency)) {
+            return false;
+        } else {
+            throw new RuntimeException("tried to determine if well traded on non-regular volatility currency: " + currency);
+        }
+    }
 }

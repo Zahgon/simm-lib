@@ -19,24 +19,22 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
 
 public enum TotalClass implements MarginIdentifier {
 
-  TOTAL("Total");
+    TOTAL("Total");
 
-  private final String label;
+    private final String label;
 
-  private TotalClass(String label) {
-    this.label = label;
-  }
+    private TotalClass(String label) {
+        this.label = label;
+    }
 
-  @Override
-  public String getMarginIdentifier() {
-    return label;
-  }
-
+    @Override
+    public String getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

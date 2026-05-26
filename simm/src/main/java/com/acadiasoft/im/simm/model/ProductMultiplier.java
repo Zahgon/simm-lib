@@ -19,48 +19,35 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model;
 
 import com.acadiasoft.im.base.model.amount.ValueAmount;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
 import com.acadiasoft.im.simm.model.imtree.identifiers.ProductClass;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 
 public interface ProductMultiplier extends Serializable, ValueAmount {
 
-  String BAD_CALL = "Risk type was not 'Param_ProductClassMultiplier' as it was expected to be: [%s]";
+    String BAD_CALL = "Risk type was not 'Param_ProductClassMultiplier' as it was expected to be: [%s]";
 
-  String getRiskType();
+    String getRiskType();
 
-  String getQualifier();
+    String getQualifier();
 
-  public static Sensitivity of(String productClass, String amount) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_PRODUCT_MULTIPLIER, productClass, null, null, null, amount, null, null);
-  }
-
-  public static Sensitivity of(ProductMultiplier multiplier) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_PRODUCT_MULTIPLIER, multiplier.getQualifier(), null, null, null, multiplier.getAmountAsString(), null, null);
-  }
-
-  default ProductClass getMultiplierProduct() {
-    if (this.getRiskType().equalsIgnoreCase(AddOnSubType.ADD_ON_PRODUCT_MULTIPLIER)) {
-      // the qualifier of a product multiplier sensitivity is exactly the product class of that multiplier
-      return ProductClass.determineProductClass(this.getQualifier());
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, this.getRiskType()));
+    public static Sensitivity of(String productClass, String amount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  default BigDecimal getMultiplier() {
-    if (this.getRiskType().equalsIgnoreCase(AddOnSubType.ADD_ON_PRODUCT_MULTIPLIER)) {
-      // the multipliers need to have one subtracted from them
-      return this.getAmount().subtract(BigDecimal.ONE);
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, this.getRiskType()));
+    public static Sensitivity of(ProductMultiplier multiplier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    default ProductClass getMultiplierProduct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default BigDecimal getMultiplier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

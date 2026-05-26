@@ -19,54 +19,33 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param;
 
 import com.acadiasoft.im.simm.config.HoldingPeriod;
 import com.acadiasoft.im.simm.model.imtree.identifiers.RiskClass;
-
 import java.math.BigDecimal;
 
 public interface SimmHvr {
 
-  BigDecimal CM_HVR_ONE_DAY = new BigDecimal("0.69");
-  BigDecimal EQ_HVR_ONE_DAY = new BigDecimal("0.54");
-  BigDecimal FX_HVR_ONE_DAY = new BigDecimal("0.7");
-  BigDecimal IR_HVR_ONE_DAY = new BigDecimal("0.51");
+    BigDecimal CM_HVR_ONE_DAY = new BigDecimal("0.69");
 
-  BigDecimal CM_HVR = new BigDecimal("0.69");
-  BigDecimal EQ_HVR = new BigDecimal("0.58");
-  BigDecimal FX_HVR = new BigDecimal("0.52");
-  BigDecimal IR_HVR = new BigDecimal("0.44");
+    BigDecimal EQ_HVR_ONE_DAY = new BigDecimal("0.54");
 
-  String BAD_RISK_CLASS = "tried to get HVR for non-HVR risk class: [%s]!";
+    BigDecimal FX_HVR_ONE_DAY = new BigDecimal("0.7");
 
-  public static BigDecimal get(RiskClass riskClass, HoldingPeriod period) {
-    if (period.equals(HoldingPeriod.TEN_DAY)) {
-      if (riskClass.equals(RiskClass.COMMODITY)) {
-        return CM_HVR;
-      } else if (riskClass.equals(RiskClass.EQUITY)) {
-        return EQ_HVR;
-      } else if (riskClass.equals(RiskClass.FX)) {
-        return FX_HVR;
-      } else if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-        return IR_HVR;
-      } else {
-        throw new IllegalStateException(String.format(BAD_RISK_CLASS, riskClass));
-      }
-    } else {
-      if (riskClass.equals(RiskClass.COMMODITY)) {
-        return CM_HVR_ONE_DAY;
-      } else if (riskClass.equals(RiskClass.EQUITY)) {
-        return EQ_HVR_ONE_DAY;
-      } else if (riskClass.equals(RiskClass.FX)) {
-        return FX_HVR_ONE_DAY;
-      } else if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-        return IR_HVR_ONE_DAY;
-      } else {
-        throw new IllegalStateException(String.format(BAD_RISK_CLASS, riskClass));
-      }
+    BigDecimal IR_HVR_ONE_DAY = new BigDecimal("0.51");
+
+    BigDecimal CM_HVR = new BigDecimal("0.69");
+
+    BigDecimal EQ_HVR = new BigDecimal("0.58");
+
+    BigDecimal FX_HVR = new BigDecimal("0.52");
+
+    BigDecimal IR_HVR = new BigDecimal("0.44");
+
+    String BAD_RISK_CLASS = "tried to get HVR for non-HVR risk class: [%s]!";
+
+    public static BigDecimal get(RiskClass riskClass, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
-
 }

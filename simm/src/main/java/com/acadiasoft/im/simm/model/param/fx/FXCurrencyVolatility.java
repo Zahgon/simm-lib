@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.fx;
 
 import java.util.Arrays;
@@ -27,34 +26,31 @@ import java.util.List;
 
 /**
  * @author joe.peterson
- *
  */
 public enum FXCurrencyVolatility {
 
-  HIGH_VOLATILITY("1", Arrays.asList("BRL", "TRY", "ZAR", "RUB")), //
-  REGULAR_VOLATILITY("2", null);
+    //
+    HIGH_VOLATILITY("1", Arrays.asList("BRL", "TRY", "ZAR", "RUB")),
+    REGULAR_VOLATILITY("2", null);
 
-  private final String volatilityType;
-  private final List<String> currencies;
+    private final String volatilityType;
 
-  private FXCurrencyVolatility(String volatilityType, List<String> currencies) {
-    this.volatilityType = volatilityType;
-    this.currencies = currencies;
-  }
+    private final List<String> currencies;
 
-  public String getVolatilityType() {
-    return volatilityType;
-  }
-
-  public List<String> getCurrencies() {
-    return currencies;
-  }
-
-  public static FXCurrencyVolatility get(String currency) {
-    if (HIGH_VOLATILITY.getCurrencies().contains(currency)) {
-      return FXCurrencyVolatility.HIGH_VOLATILITY;
-    } else {
-      return FXCurrencyVolatility.REGULAR_VOLATILITY;
+    private FXCurrencyVolatility(String volatilityType, List<String> currencies) {
+        this.volatilityType = volatilityType;
+        this.currencies = currencies;
     }
-  }
+
+    public String getVolatilityType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getCurrencies() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static FXCurrencyVolatility get(String currency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

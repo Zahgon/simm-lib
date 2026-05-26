@@ -19,24 +19,20 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models.parameters;
 
 import com.acadiasoft.im.schedule.models.imtree.identifiers.ScheduleProductClass;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
- *
  * @author alec.stewart
  */
 public interface ScheduleParameters {
 
-  public static BigDecimal get(ScheduleProductClass productClass, LocalDate valuationDate, LocalDate endDate) {
-    return new Parameters().getParameter(productClass, valuationDate, endDate);
-  }
+    public static BigDecimal get(ScheduleProductClass productClass, LocalDate valuationDate, LocalDate endDate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public BigDecimal getParameter(ScheduleProductClass productClass, LocalDate valuationDate, LocalDate endDate);
-
+    public BigDecimal getParameter(ScheduleProductClass productClass, LocalDate valuationDate, LocalDate endDate);
 }

@@ -19,86 +19,78 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model;
 
 import com.acadiasoft.im.base.fx.FxRate;
 import com.acadiasoft.im.simm.model.imtree.identifiers.RiskClass;
 import com.acadiasoft.im.simm.model.imtree.identifiers.SensitivityClass;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 
 /**
  * @author alec.stewart
  * @author joe.peterson
- *
  */
 public class DefaultSensitivity extends DefaultSensitivityIdentifier implements Serializable, Sensitivity {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  public static final String RESIDUAL = "residual";
+    public static final String RESIDUAL = "residual";
 
-  /**
-   * Amount of the risk, in units of a given currency
-   */
-  private final String amount;
+    /**
+     * Amount of the risk, in units of a given currency
+     */
+    private final String amount;
 
-  /**
-   * Currency of the "Amount" field. Should be a standard three-letter ISO currency code
-   */
-  private final String amountCurrency;
+    /**
+     * Currency of the "Amount" field. Should be a standard three-letter ISO currency code
+     */
+    private final String amountCurrency;
 
-  /**
-   * Amount of the risk, expressed in USD
-   */
-  private final String amountUsd;
+    /**
+     * Amount of the risk, expressed in USD
+     */
+    private final String amountUsd;
 
-  public DefaultSensitivity(SensitivityIdentifier identifier, BigDecimal amountUsd) {
-    // copy the identifier values to this sensitivity
-    super(identifier);
-    this.amount = amountUsd.toPlainString();
-    this.amountCurrency = FxRate.USD;
-    this.amountUsd = amountUsd.toPlainString();
-  }
+    public DefaultSensitivity(SensitivityIdentifier identifier, BigDecimal amountUsd) {
+        // copy the identifier values to this sensitivity
+        super(identifier);
+        this.amount = amountUsd.toPlainString();
+        this.amountCurrency = FxRate.USD;
+        this.amountUsd = amountUsd.toPlainString();
+    }
 
-  public DefaultSensitivity(String productClass, String riskType, String qualifier, String bucket, String label1, String label2, String amount, String amountCurrency,
-      String amountUsd) {
-    this(null, productClass, riskType, qualifier, bucket, label1, label2, amount, amountCurrency, amountUsd, SensitivityClass.determineByRiskType(riskType));
-  }
+    public DefaultSensitivity(String productClass, String riskType, String qualifier, String bucket, String label1, String label2, String amount, String amountCurrency, String amountUsd) {
+        this(null, productClass, riskType, qualifier, bucket, label1, label2, amount, amountCurrency, amountUsd, SensitivityClass.determineByRiskType(riskType));
+    }
 
-  public DefaultSensitivity(String productClass, String riskType, String qualifier, String bucket, String label1, String label2, String amount, String amountCurrency,
-      String amountUsd, SensitivityClass sensitivityClass) {
-    this(null, productClass, riskType, qualifier, bucket, label1, label2, amount, amountCurrency, amountUsd, sensitivityClass);
-  }
+    public DefaultSensitivity(String productClass, String riskType, String qualifier, String bucket, String label1, String label2, String amount, String amountCurrency, String amountUsd, SensitivityClass sensitivityClass) {
+        this(null, productClass, riskType, qualifier, bucket, label1, label2, amount, amountCurrency, amountUsd, sensitivityClass);
+    }
 
-  public DefaultSensitivity(String tradeId, String productClass, String riskType, String qualifier, String bucket, String label1, String label2, String amount,
-      String amountCurrency, String amountUsd, SensitivityClass sensitivityClass) {
-    // set up the identifier values
-    super(tradeId, productClass, riskType, qualifier, bucket, label1, label2, sensitivityClass, RiskClass.determineByRiskType(riskType));
-    checkSensitivityIdentifier(productClass, riskType, qualifier, bucket, label1, label2);
+    public DefaultSensitivity(String tradeId, String productClass, String riskType, String qualifier, String bucket, String label1, String label2, String amount, String amountCurrency, String amountUsd, SensitivityClass sensitivityClass) {
+        // set up the identifier values
+        super(tradeId, productClass, riskType, qualifier, bucket, label1, label2, sensitivityClass, RiskClass.determineByRiskType(riskType));
+        checkSensitivityIdentifier(productClass, riskType, qualifier, bucket, label1, label2);
+        // check and set the amounts - product multipliers and factors are value amounts
+        checkAmountBasedOnRiskType(amount, amountCurrency);
+        this.amount = amount;
+        this.amountCurrency = amountCurrency;
+        this.amountUsd = amountUsd;
+    }
 
-    // check and set the amounts - product multipliers and factors are value amounts
-    checkAmountBasedOnRiskType(amount, amountCurrency);
-    this.amount = amount;
-    this.amountCurrency = amountCurrency;
-    this.amountUsd = amountUsd;
-  }
+    @Override
+    public String getAmountAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String getAmountAsString() {
-    return amount;
-  }
+    @Override
+    public String getAmountCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String getAmountCurrency() {
-    return amountCurrency;
-  }
-
-  @Override
-  public String getAmountUsdAsString() {
-    return amountUsd;
-  }
-
+    @Override
+    public String getAmountUsdAsString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

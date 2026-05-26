@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
@@ -28,14 +27,13 @@ import com.acadiasoft.im.simm.model.SensitivityIdentifier;
 
 public class WeightingClass extends DefaultSensitivityIdentifier implements MarginIdentifier {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  private WeightingClass(SensitivityIdentifier identifier) {
-    super(identifier);
-  }
+    private WeightingClass(SensitivityIdentifier identifier) {
+        super(identifier);
+    }
 
-  public static WeightingClass determineWeightingClass(SensitivityIdentifier identifier) {
-    return new WeightingClass(identifier);
-  }
-
+    public static WeightingClass determineWeightingClass(SensitivityIdentifier identifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

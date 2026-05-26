@@ -19,27 +19,24 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.config;
 
 import com.acadiasoft.im.base.fx.FxRate;
-
 import java.math.BigDecimal;
 
 public interface ScheduleConfig {
 
-  static ScheduleConfigBuilder Builder() {
-    return new DefaultScheduleConfigBuilder();
-  }
+    static ScheduleConfigBuilder Builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  FxRate fxRate();
+    FxRate fxRate();
 
-  ScheduleCalculationType scheduleCalculationType();
+    ScheduleCalculationType scheduleCalculationType();
 
-  BigDecimal netGrossRate();
+    BigDecimal netGrossRate();
 
-  default boolean useConfiguredNgr() {
-    return ScheduleCalculationType.WITHOUT_PVS.equals(scheduleCalculationType());
-  }
-
+    default boolean useConfiguredNgr() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

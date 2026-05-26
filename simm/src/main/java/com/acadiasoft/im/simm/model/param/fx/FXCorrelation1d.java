@@ -19,70 +19,52 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.fx;
 
 import static com.acadiasoft.im.simm.model.param.fx.FXCurrencyVolatility.REGULAR_VOLATILITY;
-
 import com.acadiasoft.im.simm.model.imtree.identifiers.BucketClass;
 import com.acadiasoft.im.simm.model.imtree.identifiers.WeightingClass;
 import com.acadiasoft.im.simm.model.param.SimmBucketCorrelation;
 import com.acadiasoft.im.simm.model.param.SimmFxSensitivityCorrelation;
-
 import java.math.BigDecimal;
 
 /**
  * @author joe.peterson
- *
  */
 public class FXCorrelation1d implements SimmBucketCorrelation, SimmFxSensitivityCorrelation {
 
+    private static final BigDecimal[][] HIGH_CALC_CURRENCY_CORRELATIONS = { { // High
+    // High
+    new BigDecimal("0.5"), // Regular
+    new BigDecimal("0.54") }, { // Regular
+    // High
+    new BigDecimal("0.54"), // Regular
+    new BigDecimal("0.85") } };
 
-  private static final BigDecimal[][] HIGH_CALC_CURRENCY_CORRELATIONS = {
-      { // High
-          new BigDecimal("0.5"), // High
-          new BigDecimal("0.54"), // Regular
-      },
-      { // Regular
-          new BigDecimal("0.54"), // High
-          new BigDecimal("0.85"), // Regular
-      } };
-  private static final BigDecimal[][] REGULAR_CALC_CURRENCY_CORRELATIONS = {
-      { // High
-          new BigDecimal("0.42"), // High
-          new BigDecimal("0.27"), // Regular
-      },
-      { // Regular
-          new BigDecimal("0.27"), // High
-          new BigDecimal("0.5"), // Regular
-      } };
+    private static final BigDecimal[][] REGULAR_CALC_CURRENCY_CORRELATIONS = { { // High
+    // High
+    new BigDecimal("0.42"), // Regular
+    new BigDecimal("0.27") }, { // Regular
+    // High
+    new BigDecimal("0.27"), // Regular
+    new BigDecimal("0.5") } };
 
-  @Override
-  public BigDecimal getSensitivityCorrelation(WeightingClass si, WeightingClass sk, String calculationCurrency) {
-    FXCurrencyVolatility siCurrencyVolatility = FXCurrencyVolatility.get(si.getQualifier());
-    FXCurrencyVolatility skCurrencyVolatility = FXCurrencyVolatility.get(si.getQualifier());
-    int siBucket = Integer.valueOf(siCurrencyVolatility.getVolatilityType());
-    int skBucket = Integer.valueOf(skCurrencyVolatility.getVolatilityType());
-    return getBucketCorrelation(calculationCurrency, siBucket, skBucket);
-  }
-
-  public BigDecimal getBucketCorrelation(String calculationCurrency, int siBucket, int skBucket) {
-    FXCurrencyVolatility calcCurrencyVolatility = FXCurrencyVolatility.get(calculationCurrency);
-    if (REGULAR_VOLATILITY.equals(calcCurrencyVolatility)) {
-      return REGULAR_CALC_CURRENCY_CORRELATIONS[siBucket - 1][skBucket - 1];
-    } else {
-      return HIGH_CALC_CURRENCY_CORRELATIONS[siBucket - 1][skBucket - 1];
+    @Override
+    public BigDecimal getSensitivityCorrelation(WeightingClass si, WeightingClass sk, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public BigDecimal getBucketCorrelation(String calculationCurrency, BucketClass bi, BucketClass bk) {
-    return getBucketCorrelation(calculationCurrency, bi.getBucketType().getBucketNumber(), bk.getBucketType().getBucketNumber());
-  }
+    public BigDecimal getBucketCorrelation(String calculationCurrency, int siBucket, int skBucket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  @Deprecated
-  public BigDecimal getBucketCorrelation(BucketClass bi, BucketClass bk) {
-    throw new UnsupportedOperationException();
-  }
+    public BigDecimal getBucketCorrelation(String calculationCurrency, BucketClass bi, BucketClass bk) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    @Deprecated
+    public BigDecimal getBucketCorrelation(BucketClass bi, BucketClass bk) {
+        throw new UnsupportedOperationException();
+    }
 }

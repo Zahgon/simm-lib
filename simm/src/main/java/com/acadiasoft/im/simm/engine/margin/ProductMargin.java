@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine.margin;
 
 import com.acadiasoft.im.base.margin.GroupMargin;
@@ -32,7 +31,6 @@ import com.acadiasoft.im.simm.model.SensitivityIdentifier;
 import com.acadiasoft.im.simm.model.imtree.identifiers.ProductClass;
 import com.acadiasoft.im.simm.model.param.SimmRiskClassCorrelation;
 import com.acadiasoft.im.simm.model.utils.MarginUtils;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,20 +38,15 @@ import java.util.stream.Collectors;
 
 public class ProductMargin extends SiloMargin {
 
-  private static final long serialVersionUID = 1L;
-  private static final String LEVEL = "3.Silo";
+    private static final long serialVersionUID = 1L;
 
-  private ProductMargin(ProductClass productClass, BigDecimal margin, List<GroupMargin> marginByRiskClass) {
-    super(LEVEL, productClass, margin, marginByRiskClass);
-  }
+    private static final String LEVEL = "3.Silo";
 
-  public static ProductMargin calculate(ProductClass product, List<Sensitivity> sensitivities, SimmConfig config) {
-    List<RiskMargin> marginByRiskClass = ListUtils.groupBy(sensitivities, SensitivityIdentifier::getRiskIdentifier).entrySet().stream()
-        .map(entry -> RiskMargin.calculate(entry.getKey(), entry.getValue(), config)).collect(Collectors.toList());
-    BigDecimal sumSquared = BigDecimalUtils.sumSquared(marginByRiskClass, RiskMargin::getMargin);
-    BigDecimal sumCorrelated = MarginUtils.sumCorrelated(marginByRiskClass, RiskMargin::getMargin, SimmRiskClassCorrelation::get);
-    BigDecimal sqrt = BigDecimalUtils.sqrt(sumSquared.add(sumCorrelated));
-    return new ProductMargin(product, sqrt, new ArrayList<>(marginByRiskClass));
-  }
+    private ProductMargin(ProductClass productClass, BigDecimal margin, List<GroupMargin> marginByRiskClass) {
+        super(LEVEL, productClass, margin, marginByRiskClass);
+    }
 
+    public static ProductMargin calculate(ProductClass product, List<Sensitivity> sensitivities, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

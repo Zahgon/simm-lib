@@ -19,13 +19,11 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.cq;
 
 import com.acadiasoft.im.simm.model.ConcentrationRiskGroup;
 import com.acadiasoft.im.simm.model.param.SimmConcentrationThreshold;
 import org.apache.commons.lang3.StringUtils;
-
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -34,44 +32,44 @@ import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class CreditQualifyingConcentrationRisk implements SimmConcentrationThreshold {
 
-  private static final List<String> SOVEREIGN = Arrays.asList("1", "7");
-  private static final List<String> CORPORATE = Arrays.asList("2", "3", "4", "5", "6", "8", "9", "10", "11", "12");
-  private static final List<String> NOT_CLASSIFIED = Arrays.asList("Residual");
+    private static final List<String> SOVEREIGN = Arrays.asList("1", "7");
 
-  private static final Map<List<String>, BigDecimal> DELTA_THRESHOLD = new HashMap<>();
-  //    private static final Map<List<String>, BigDecimal> VEGA_THRESHOLD = new HashMap<>();
+    private static final List<String> CORPORATE = Arrays.asList("2", "3", "4", "5", "6", "8", "9", "10", "11", "12");
 
-  static {
-    DELTA_THRESHOLD.put(SOVEREIGN, new BigDecimal("0.91").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(CORPORATE, new BigDecimal("0.19").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(NOT_CLASSIFIED, new BigDecimal("0.19").multiply(ConcentrationRiskGroup.MM));
+    private static final List<String> NOT_CLASSIFIED = Arrays.asList("Residual");
 
-    // NOTE: there is only one concentration threshold for all Credit Qualifying Vol
-  }
+    private static final Map<List<String>, BigDecimal> DELTA_THRESHOLD = new HashMap<>();
 
-  @Override
-  public BigDecimal getDeltaThreshold(String bucket) {
-    return DELTA_THRESHOLD.get(determineGroup(bucket));
-  }
-
-  @Override
-  public BigDecimal getVegaThreshold(String bucket) {
-    return new BigDecimal("260").multiply(ConcentrationRiskGroup.MM);
-  }
-
-  private List<String> determineGroup(String bucket) {
-    if (SOVEREIGN.contains(bucket)) {
-      return SOVEREIGN;
-    } else if (CORPORATE.contains(bucket)) {
-      return CORPORATE;
-    } else if (StringUtils.equalsIgnoreCase(bucket, "Residual")) {
-      return NOT_CLASSIFIED;
-    } else {
-      throw new RuntimeException("found bucket not in groups: " + bucket);
+    //    private static final Map<List<String>, BigDecimal> VEGA_THRESHOLD = new HashMap<>();
+    static {
+        DELTA_THRESHOLD.put(SOVEREIGN, new BigDecimal("0.91").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(CORPORATE, new BigDecimal("0.19").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(NOT_CLASSIFIED, new BigDecimal("0.19").multiply(ConcentrationRiskGroup.MM));
+        // NOTE: there is only one concentration threshold for all Credit Qualifying Vol
     }
-  }
+
+    @Override
+    public BigDecimal getDeltaThreshold(String bucket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal getVegaThreshold(String bucket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private List<String> determineGroup(String bucket) {
+        if (SOVEREIGN.contains(bucket)) {
+            return SOVEREIGN;
+        } else if (CORPORATE.contains(bucket)) {
+            return CORPORATE;
+        } else if (StringUtils.equalsIgnoreCase(bucket, "Residual")) {
+            return NOT_CLASSIFIED;
+        } else {
+            throw new RuntimeException("found bucket not in groups: " + bucket);
+        }
+    }
 }

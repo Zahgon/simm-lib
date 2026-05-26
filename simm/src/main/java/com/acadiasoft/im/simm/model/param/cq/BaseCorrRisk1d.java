@@ -19,33 +19,25 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.cq;
 
 import com.acadiasoft.im.simm.model.imtree.identifiers.WeightingClass;
 import com.acadiasoft.im.simm.model.param.SimmRiskWeightBaseCorr;
 import com.acadiasoft.im.simm.model.param.SimmSensitivityCorrelationBaseCorr;
-
 import java.math.BigDecimal;
 
 /**
  * @author joe.peterson
- *
  */
 public class BaseCorrRisk1d implements SimmRiskWeightBaseCorr, SimmSensitivityCorrelationBaseCorr {
 
-  @Override
-  public BigDecimal getRiskWeight(WeightingClass w) {
-    // currently only one org.acadiasoft.simm.model.risk weight for base corr but the method is here
-    // to handle a more complex weighting system if necessary
-    return new BigDecimal("2.5");
-  }
+    @Override
+    public BigDecimal getRiskWeight(WeightingClass w) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigDecimal getSensitivityCorrelation(WeightingClass r, WeightingClass s) {
-    // currently only one value for correlation but method is here if
-    // base corr gets updated to org.acadiasoft.simm.model.sensitivity dependent correlations
-    return new BigDecimal("0.24");
-  }
-
+    @Override
+    public BigDecimal getSensitivityCorrelation(WeightingClass r, WeightingClass s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

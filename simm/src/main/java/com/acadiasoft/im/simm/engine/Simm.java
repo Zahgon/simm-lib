@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine;
 
 import com.acadiasoft.im.base.margin.ModelMargin;
@@ -29,7 +28,6 @@ import com.acadiasoft.im.simm.config.SimmCalculationType;
 import com.acadiasoft.im.simm.config.SimmConfig;
 import com.acadiasoft.im.simm.engine.margin.SimmMargin;
 import com.acadiasoft.im.simm.model.*;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,159 +35,60 @@ import java.util.List;
 /**
  * @author alec.stewart
  * @author joe.peterson
- *
  */
 public class Simm {
 
-  // --------------------- CONFIGURABLE CALCULATION ------------------------
+    // --------------------- CONFIGURABLE CALCULATION ------------------------
+    public static ModelMargin calculate(List<Sensitivity> inputSensitivities, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static ModelMargin calculate(List<Sensitivity> inputSensitivities, SimmConfig config) {
-    return SimmMargin.calculate(inputSensitivities, config);
-  }
+    // ------------------- LEGACY CALCULATION FUNCTIONS ----------------------
+    public static BigDecimal calculateStandard(List<Sensitivity> inputSensitivities, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  // ------------------- LEGACY CALCULATION FUNCTIONS ----------------------
+    public static BigDecimal calculateAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculateStandard(List<Sensitivity> inputSensitivities, String calculationCurrency) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .build();
-    return calculate(inputSensitivities, config).getMargin();
-  }
+    public static BigDecimal calculateTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculateAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals,
-      List<FixedAmount> fixed, String calculationCurrency) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.ADDITIONAL) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return calculate(allInputs, config).getMargin();
-  }
+    public static TotalMargin calculateTreeStandard(List<Sensitivity> inputSensitivities, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculateTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals,
-      List<FixedAmount> fixed, String calculationCurrency) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.TOTAL) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return calculate(allInputs, config).getMargin();
-  }
+    public static TotalMargin calculateTreeAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static TotalMargin calculateTreeStandard(List<Sensitivity> inputSensitivities, String calculationCurrency) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .build();
-    return TotalMargin.build(calculate(inputSensitivities, config));
-  }
+    public static TotalMargin calculateTreeTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static TotalMargin calculateTreeAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors,
-      List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.ADDITIONAL) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return TotalMargin.build(calculate(allInputs, config));
-  }
+    public static BigDecimal calculateStandard(List<Sensitivity> inputSensitivities, String calculationCurrency, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static TotalMargin calculateTreeTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals,
-      List<FixedAmount> fixed, String calculationCurrency) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.TOTAL) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return TotalMargin.build(calculate(allInputs, config));
-  }
+    public static BigDecimal calculateAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculateStandard(List<Sensitivity> inputSensitivities, String calculationCurrency, HoldingPeriod period) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .holdingPeriod(period).build();
-    return calculate(inputSensitivities, config).getMargin();
-  }
+    public static BigDecimal calculateTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculateAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals,
-      List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.ADDITIONAL) //
-        .holdingPeriod(period).build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return calculate(allInputs, config).getMargin();
-  }
+    public static TotalMargin calculateTreeStandard(List<Sensitivity> inputSensitivities, String calculationCurrency, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal calculateTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals,
-      List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.TOTAL) //
-        .holdingPeriod(period) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return calculate(allInputs, config).getMargin();
-  }
+    public static TotalMargin calculateTreeAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static TotalMargin calculateTreeStandard(List<Sensitivity> inputSensitivities, String calculationCurrency, HoldingPeriod period) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .holdingPeriod(period) //
-        .build();
-    return TotalMargin.build(calculate(inputSensitivities, config));
-  }
-
-  public static TotalMargin calculateTreeAdditional(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors,
-      List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.ADDITIONAL) //
-        .holdingPeriod(period) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return TotalMargin.build(calculate(allInputs, config));
-  }
-
-  public static TotalMargin calculateTreeTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals,
-      List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
-    SimmConfig config = SimmConfig.Builder() //
-        .calculationCurrency(calculationCurrency) //
-        .simmCalculationType(SimmCalculationType.TOTAL) //
-        .holdingPeriod(period) //
-        .build();
-    List<Sensitivity> allInputs = new ArrayList<>(inputSensitivities);
-    multipliers.stream().map(ProductMultiplier::of).forEach(allInputs::add);
-    factors.stream().map(NotionalFactor::of).forEach(allInputs::add);
-    notionals.stream().map(Notional::of).forEach(allInputs::add);
-    fixed.stream().map(FixedAmount::of).forEach(allInputs::add);
-    return TotalMargin.build(calculate(allInputs, config));
-  }
+    public static TotalMargin calculateTreeTotal(List<Sensitivity> inputSensitivities, List<ProductMultiplier> multipliers, List<NotionalFactor> factors, List<Notional> notionals, List<FixedAmount> fixed, String calculationCurrency, HoldingPeriod period) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

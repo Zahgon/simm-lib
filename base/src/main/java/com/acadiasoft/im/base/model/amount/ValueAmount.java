@@ -19,29 +19,24 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.model.amount;
 
 import java.math.BigDecimal;
 
 public interface ValueAmount {
 
-  /**
-   *
-   * @return the string representing the amount
-   */
-  String getAmountAsString();
+    /**
+     * @return the string representing the amount
+     */
+    String getAmountAsString();
 
-  String AMOUNT_UNSET = "The amount was null or empty when it was required.";
+    String AMOUNT_UNSET = "The amount was null or empty when it was required.";
 
-  default void checkValueAmount(String amount) {
-    if (amount == null || amount.isEmpty()) {
-      throw new IllegalStateException(AMOUNT_UNSET);
+    default void checkValueAmount(String amount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  default BigDecimal getAmount() {
-    return new BigDecimal(getAmountAsString()).stripTrailingZeros();
-  }
-
+    default BigDecimal getAmount() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,62 +19,42 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models;
 
 import com.acadiasoft.im.base.fx.FxRate;
-
 import java.math.BigDecimal;
 
 public interface ScheduleSensitivity extends ScheduleNotional, SchedulePv {
 
-  static ScheduleSensitivity of(String tradeId, String notional, String notionalCurrency, String productClass, String riskType, String valuationDate, String endDate, String amount,
-      String amountCurrency, String amountUsd) {
-    return new DefaultScheduleSensitivity(tradeId, notional, notionalCurrency, productClass, riskType, valuationDate, endDate, amount, amountCurrency, amountUsd);
-  }
-
-  static ScheduleSensitivity of(String tradeId, String productClass, String riskType, String valuationDate, String endDate, String amount, String amountCurrency,
-      String amountUsd) {
-    return new DefaultScheduleSensitivity(tradeId, productClass, riskType, valuationDate, endDate, amount, amountCurrency, amountUsd);
-  }
-
-  static ScheduleSensitivity of(ScheduleIdentifier identifier, BigDecimal amountUsd) {
-    return new DefaultScheduleSensitivity(identifier, amountUsd);
-  }
-
-  String getTradeNotionalAsString();
-
-  String getTradeCurrency();
-
-  String TRADE_NOTIONAL_NOT_PRESENT = "The 'tradeNotional' is missing when it was expected to be present";
-  String TRADE_CURRENCY_NOT_PRESENT = "The 'tradeCurrency' is missing when it was expected to be present";
-
-  default BigDecimal getTradeNotional() {
-    String notional = getTradeNotionalAsString();
-    if (notional == null || notional.isEmpty()) {
-      throw new IllegalStateException(TRADE_NOTIONAL_NOT_PRESENT);
-    } else {
-      return new BigDecimal(notional).stripTrailingZeros();
+    static ScheduleSensitivity of(String tradeId, String notional, String notionalCurrency, String productClass, String riskType, String valuationDate, String endDate, String amount, String amountCurrency, String amountUsd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  default BigDecimal getTradeNotionalInUsd(FxRate fx) {
-    String currency = getTradeCurrency();
-    if (currency == null || currency.length() != 3) {
-      throw new IllegalStateException(TRADE_CURRENCY_NOT_PRESENT);
-    } else {
-      return fx.convert(getTradeNotional(), currency, FxRate.USD);
+    static ScheduleSensitivity of(String tradeId, String productClass, String riskType, String valuationDate, String endDate, String amount, String amountCurrency, String amountUsd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  default boolean tradeNotionalIsSet() {
-    String notional = getTradeNotionalAsString();
-    if (notional == null || notional.isEmpty()) {
-      return false;
-    } else {
-      String currency = getTradeCurrency();
-      return currency != null && currency.length() == 3;
+    static ScheduleSensitivity of(ScheduleIdentifier identifier, BigDecimal amountUsd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    String getTradeNotionalAsString();
+
+    String getTradeCurrency();
+
+    String TRADE_NOTIONAL_NOT_PRESENT = "The 'tradeNotional' is missing when it was expected to be present";
+
+    String TRADE_CURRENCY_NOT_PRESENT = "The 'tradeCurrency' is missing when it was expected to be present";
+
+    default BigDecimal getTradeNotional() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default BigDecimal getTradeNotionalInUsd(FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default boolean tradeNotionalIsSet() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

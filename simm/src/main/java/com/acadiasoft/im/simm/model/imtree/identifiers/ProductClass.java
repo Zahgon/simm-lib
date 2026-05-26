@@ -19,44 +19,46 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.identifiers.SiloClass;
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 /**
  * @author joe.peterson
- *
  */
 public class ProductClass extends SiloClass {
 
-  private static final long serialVersionUID = 1L;
-  public static final ProductClass RATES_FX = new ProductClass("RatesFX", "Interest Rates and Foreign Exchange");
-  public static final ProductClass CREDIT = new ProductClass("Credit", "Credit");
-  public static final ProductClass EQUITY = new ProductClass("Equity", "Equity");
-  public static final ProductClass COMMODITY = new ProductClass("Commodity", "Commodity");
+    private static final long serialVersionUID = 1L;
 
-  public static final ProductClass SINGLE = new ProductClass("Single", "The single product class that can contain all types");
+    public static final ProductClass RATES_FX = new ProductClass("RatesFX", "Interest Rates and Foreign Exchange");
 
-  private static final String BAD_LABEL = "Unknown product class specified: [%s]";
-  private static final Supplier<Stream<ProductClass>> ALL = () -> Stream.of(RATES_FX, CREDIT, EQUITY, COMMODITY);
+    public static final ProductClass CREDIT = new ProductClass("Credit", "Credit");
 
-  private final String description;
+    public static final ProductClass EQUITY = new ProductClass("Equity", "Equity");
 
-  private ProductClass(String label, String description) {
-    super(label);
-    this.description = description;
-  }
+    public static final ProductClass COMMODITY = new ProductClass("Commodity", "Commodity");
 
-  public String getDescription() {
-    return description;
-  }
+    public static final ProductClass SINGLE = new ProductClass("Single", "The single product class that can contain all types");
 
-  public static ProductClass determineProductClass(String label) {
-    return ALL.get().filter(product -> StringUtils.equalsIgnoreCase(label, product.label)).findAny().orElseThrow(() -> new IllegalStateException(String.format(BAD_LABEL, label)));
-  }
+    private static final String BAD_LABEL = "Unknown product class specified: [%s]";
+
+    private static final Supplier<Stream<ProductClass>> ALL = () -> Stream.of(RATES_FX, CREDIT, EQUITY, COMMODITY);
+
+    private final String description;
+
+    private ProductClass(String label, String description) {
+        super(label);
+        this.description = description;
+    }
+
+    public String getDescription() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static ProductClass determineProductClass(String label) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

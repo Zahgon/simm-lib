@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.util;
 
 import java.math.BigDecimal;
@@ -30,35 +29,34 @@ import java.util.function.Function;
 
 /**
  * @author joe.peterson
- *
  */
 public class BigDecimalUtils {
 
-  private static final int DIVISION_SCALE = 64;
-  private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
+    private static final int DIVISION_SCALE = 64;
 
-  public static BigDecimal divideWithPrecision(BigDecimal dividend, BigDecimal divisor) {
-    return dividend.divide(divisor, DIVISION_SCALE, RoundingMode.HALF_UP);
-  }
+    private static final BigDecimal ONE_HUNDRED = BigDecimal.valueOf(100);
 
-  public static BigDecimal divideByOneHundred(BigDecimal dividend) {
-    return divideWithPrecision(dividend, ONE_HUNDRED).stripTrailingZeros();
-  }
+    public static BigDecimal divideWithPrecision(BigDecimal dividend, BigDecimal divisor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static <T> BigDecimal sumSquared(List<T> o, Function<T, BigDecimal> f) {
-    return o.stream().map(f).map(BigDecimalUtils::square).reduce(BigDecimal.ZERO, BigDecimal::add);
-  }
+    public static BigDecimal divideByOneHundred(BigDecimal dividend) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static <T> BigDecimal sum(Collection<T> o, Function<T, BigDecimal> f) {
-    return o.stream().map(f).reduce(BigDecimal.ZERO, BigDecimal::add);
-  }
+    public static <T> BigDecimal sumSquared(List<T> o, Function<T, BigDecimal> f) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal sqrt(BigDecimal bd) {
-    return BigDecimal.valueOf(Math.sqrt(bd.doubleValue()));
-  }
+    public static <T> BigDecimal sum(Collection<T> o, Function<T, BigDecimal> f) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal square(BigDecimal b1) {
-    return b1.pow(2);
-  }
+    public static BigDecimal sqrt(BigDecimal bd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static BigDecimal square(BigDecimal b1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

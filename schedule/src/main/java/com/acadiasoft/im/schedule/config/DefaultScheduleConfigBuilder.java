@@ -19,61 +19,52 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.config;
 
 import com.acadiasoft.im.base.fx.FxRate;
 import com.acadiasoft.im.base.fx.NoConversionFxRate;
-
 import java.math.BigDecimal;
 
 public class DefaultScheduleConfigBuilder implements ScheduleConfigBuilder {
 
-  private FxRate fxRate = new NoConversionFxRate();
-  private ScheduleCalculationType calculationType = ScheduleCalculationType.WITH_PVS;
-  private BigDecimal ngr = BigDecimal.ONE;
+    private FxRate fxRate = new NoConversionFxRate();
 
-  @Override
-  public ScheduleConfig build() {
-    return new DefaultScheduleConfig(this);
-  }
+    private ScheduleCalculationType calculationType = ScheduleCalculationType.WITH_PVS;
 
-  @Override
-  public ScheduleConfigBuilder fxRate(FxRate fx) {
-    if (fx != null) {
-      this.fxRate = fx;
+    private BigDecimal ngr = BigDecimal.ONE;
+
+    @Override
+    public ScheduleConfig build() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public ScheduleConfigBuilder scheduleCalculationType(ScheduleCalculationType type) {
-    if (type != null) {
-      this.calculationType = type;
+    @Override
+    public ScheduleConfigBuilder fxRate(FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public ScheduleConfigBuilder netGrossRate(BigDecimal ngr) {
-    if (ngr != null) {
-      this.ngr = ngr;
+    @Override
+    public ScheduleConfigBuilder scheduleCalculationType(ScheduleCalculationType type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    return this;
-  }
 
-  @Override
-  public FxRate fxRate() {
-    return fxRate;
-  }
+    @Override
+    public ScheduleConfigBuilder netGrossRate(BigDecimal ngr) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public ScheduleCalculationType scheduleCalculationType() {
-    return calculationType;
-  }
+    @Override
+    public FxRate fxRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigDecimal netGrossRate() {
-    return ngr;
-  }
+    @Override
+    public ScheduleCalculationType scheduleCalculationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal netGrossRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

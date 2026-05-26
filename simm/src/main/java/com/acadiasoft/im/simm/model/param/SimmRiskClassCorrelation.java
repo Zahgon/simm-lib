@@ -19,20 +19,17 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param;
 
 import com.acadiasoft.im.simm.model.imtree.identifiers.RiskClass;
 import com.acadiasoft.im.simm.model.param.risk.RiskClassCorrelation;
-
 import java.math.BigDecimal;
 
 public interface SimmRiskClassCorrelation {
 
-  public static BigDecimal get(RiskClass r, RiskClass s) {
-    return new RiskClassCorrelation().getRiskClassCorrelation(r, s);
-  }
+    public static BigDecimal get(RiskClass r, RiskClass s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public BigDecimal getRiskClassCorrelation(RiskClass r, RiskClass s);
-
+    public BigDecimal getRiskClassCorrelation(RiskClass r, RiskClass s);
 }

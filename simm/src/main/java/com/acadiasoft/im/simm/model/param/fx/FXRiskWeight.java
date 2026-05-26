@@ -19,57 +19,49 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.fx;
 
 import static com.acadiasoft.im.simm.model.param.fx.FXCurrencyVolatility.HIGH_VOLATILITY;
 import static com.acadiasoft.im.simm.model.param.fx.FXCurrencyVolatility.REGULAR_VOLATILITY;
-
 import com.acadiasoft.im.simm.model.imtree.identifiers.WeightingClass;
 import com.acadiasoft.im.simm.model.param.SimmFxRiskWeight;
-
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class FXRiskWeight implements SimmFxRiskWeight {
 
-  private static final BigDecimal VEGA = new BigDecimal("0.47");
+    private static final BigDecimal VEGA = new BigDecimal("0.47");
 
-  private static final Map<FXCurrencyVolatility, Map<FXCurrencyVolatility, BigDecimal>> WEIGHTS = new HashMap<>();
-  private static final Map<FXCurrencyVolatility, BigDecimal> REGULAR = new HashMap<>();
-  private static final Map<FXCurrencyVolatility, BigDecimal> HIGH = new HashMap<>();
+    private static final Map<FXCurrencyVolatility, Map<FXCurrencyVolatility, BigDecimal>> WEIGHTS = new HashMap<>();
 
-  static {
-    REGULAR.put(REGULAR_VOLATILITY, new BigDecimal("7.4"));
-    REGULAR.put(HIGH_VOLATILITY, new BigDecimal("13.6"));
-    WEIGHTS.put(REGULAR_VOLATILITY, REGULAR);
+    private static final Map<FXCurrencyVolatility, BigDecimal> REGULAR = new HashMap<>();
 
-    HIGH.put(REGULAR_VOLATILITY, new BigDecimal("13.6"));
-    HIGH.put(HIGH_VOLATILITY, new BigDecimal("14.6"));
-    WEIGHTS.put(HIGH_VOLATILITY, HIGH);
-  }
+    private static final Map<FXCurrencyVolatility, BigDecimal> HIGH = new HashMap<>();
 
-  @Override
-  public BigDecimal getDeltaRiskWeight(WeightingClass s, String calculationCurrency) {
-    FXCurrencyVolatility calcCurrencyVolatility = FXCurrencyVolatility.get(calculationCurrency);
-    FXCurrencyVolatility fxCurrencyVolatility = FXCurrencyVolatility.get(s.getQualifier());
-    return WEIGHTS.get(fxCurrencyVolatility).get(calcCurrencyVolatility);
-  }
+    static {
+        REGULAR.put(REGULAR_VOLATILITY, new BigDecimal("7.4"));
+        REGULAR.put(HIGH_VOLATILITY, new BigDecimal("13.6"));
+        WEIGHTS.put(REGULAR_VOLATILITY, REGULAR);
+        HIGH.put(REGULAR_VOLATILITY, new BigDecimal("13.6"));
+        HIGH.put(HIGH_VOLATILITY, new BigDecimal("14.6"));
+        WEIGHTS.put(HIGH_VOLATILITY, HIGH);
+    }
 
-  public BigDecimal getDeltaRiskWeight(String ccy1, String ccy2) {
-    FXCurrencyVolatility ccy1Volatility = FXCurrencyVolatility.get(ccy1);
-    FXCurrencyVolatility ccy2Volatility = FXCurrencyVolatility.get(ccy2);
-    return WEIGHTS.get(ccy1Volatility).get(ccy2Volatility);
-  }
+    @Override
+    public BigDecimal getDeltaRiskWeight(WeightingClass s, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigDecimal getVegaRiskWeight(WeightingClass s, String calculationCurrency) {
-    return VEGA;
-  }
+    public BigDecimal getDeltaRiskWeight(String ccy1, String ccy2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public BigDecimal getVegaRiskWeight(WeightingClass s, String calculationCurrency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

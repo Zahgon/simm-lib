@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine.margin;
 
 import com.acadiasoft.im.base.margin.BundleMargin;
@@ -37,7 +36,6 @@ import com.acadiasoft.im.simm.model.imtree.identifiers.WeightingClass;
 import com.acadiasoft.im.simm.model.param.SimmSensitivityCorrelation;
 import com.acadiasoft.im.simm.model.utils.MarginUtils;
 import org.apache.commons.lang3.StringUtils;
-
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.function.BiFunction;
@@ -46,89 +44,46 @@ import java.util.stream.Collectors;
 
 public class BucketMargin extends BundleMargin {
 
-  private static final long serialVersionUID = 1L;
-  private final static String LEVEL = "6.Bucket";
-  private final BucketClass bucketClass;
-  private final ConcentrationRiskGroup concentrationRiskClass;
+    private static final long serialVersionUID = 1L;
 
-  private BucketMargin(BucketClass bucketClass, BigDecimal margin, List<SingleMargin> marginByIdentifier) {
-    this(bucketClass, margin, marginByIdentifier, null);
-  }
+    private final static String LEVEL = "6.Bucket";
 
-  private BucketMargin(BucketClass bucketClass, BigDecimal margin, List<SingleMargin> marginByIdentifier, ConcentrationRiskGroup concentrationRiskClass) {
-    super(LEVEL, bucketClass, margin, marginByIdentifier);
-    this.bucketClass = bucketClass;
-    this.concentrationRiskClass = concentrationRiskClass;
-  }
+    private final BucketClass bucketClass;
 
-  public BucketClass getBucketClass() {
-    return bucketClass;
-  }
+    private final ConcentrationRiskGroup concentrationRiskClass;
 
-  public static BucketMargin calculate(RiskClass riskClass, SensitivityClass sensitivityClass, BucketClass bucketClass, List<Sensitivity> sensitivities,
-      Map<SensitivityIdentifier, ConcentrationRiskGroup> concentrationClasses, SimmConfig config) {
-    List<WeightingMargin> weightMargins = getWeightingMargin(sensitivities, s -> {
-      if (StringUtils.equalsIgnoreCase(s.getRiskType(), RiskClass.RISK_TYPE_XCCY_BASIS)) {
-        return ConcentrationRiskGroup.buildWithConcentrationOfOne(s.getConcentrationRiskIdentifier());
-      } else {
-        return ConcentrationRiskGroup.findConcentrationClass(s.getConcentrationRiskIdentifier(), concentrationClasses);
-      }
-    }, config);
-    BigDecimal sumSquared = BigDecimalUtils.sumSquared(weightMargins, WeightingMargin::getMargin);
-    BiFunction<WeightingClass, WeightingClass, BigDecimal> correlate = (r, s) -> {
-      BigDecimal sensitivityCorrelation = SimmSensitivityCorrelation.get(riskClass, sensitivityClass, r, s, config.calculationCurrency());
-      BigDecimal concentrationCorrelation =
-          ConcentrationRiskGroup.correlateClasses(ConcentrationRiskGroup.findConcentrationClass(r.getConcentrationRiskIdentifier(), concentrationClasses),
-              ConcentrationRiskGroup.findConcentrationClass(s.getConcentrationRiskIdentifier(), concentrationClasses));
-      return sensitivityCorrelation.multiply(concentrationCorrelation);
-    };
-    BigDecimal sumCorrelated = MarginUtils.sumCorrelated(weightMargins, WeightingMargin::getMargin, correlate);
-    BigDecimal bucketTotal = BigDecimalUtils.sqrt(sumSquared.add(sumCorrelated));
-
-    if (riskClass.equals(RiskClass.FX)) {
-      // weighted sensitivity level values are exactly the currencies, so we store them
-      // Fixes 10d testC79
-      ConcentrationRiskGroup concentrationRiskClass = concentrationClasses.values().stream().findFirst().orElse(null);
-      return new BucketMargin(bucketClass, bucketTotal, new ArrayList<>(weightMargins), concentrationRiskClass);
-    } else if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-      // for interest rate we want to store the single calculated concentration class to the bucket margin itself, so we get the single class from the classes map
-      // we don't store weighted sensitivity level values in the tree for IR
-      ConcentrationRiskGroup concentrationRiskClass =
-          concentrationClasses.values().stream().findFirst().orElseThrow(() -> new RuntimeException("There was no concentration risk class for the interest rate bucket level"));
-      return new BucketMargin(bucketClass, bucketTotal, Collections.emptyList(), concentrationRiskClass);
-    } else {
-      // we don't need weighted sensitivity level values in the tree for these classes
-      return new BucketMargin(bucketClass, bucketTotal, Collections.emptyList());
+    private BucketMargin(BucketClass bucketClass, BigDecimal margin, List<SingleMargin> marginByIdentifier) {
+        this(bucketClass, margin, marginByIdentifier, null);
     }
-  }
 
-  public static BucketMargin calculate(RiskClass riskClass, SensitivityClass sensitivityClass, BucketClass bucketClass, List<Sensitivity> sensitivities, ConcentrationRiskGroup one,
-      SimmConfig config) {
-    // curvature sensitivities all have CR = 1
-    List<WeightingMargin> weightMargins = getWeightingMargin(sensitivities, s -> one, config);
-    BigDecimal sumSquared = BigDecimalUtils.sumSquared(weightMargins, WeightingMargin::getMargin);
-    // curvature uses the standard correlation squared
-    BiFunction<WeightingClass, WeightingClass, BigDecimal> correlate =
-        (r, s) -> BigDecimalUtils.square(SimmSensitivityCorrelation.get(riskClass, sensitivityClass, r, s, config.calculationCurrency()));
-    BigDecimal sumCorrelated = sumCorrelatedForWeight(weightMargins, correlate);
-    BigDecimal bucketTotal = BigDecimalUtils.sqrt(sumSquared.add(sumCorrelated));
-    return new BucketMargin(bucketClass, bucketTotal, Collections.emptyList());
-  }
+    private BucketMargin(BucketClass bucketClass, BigDecimal margin, List<SingleMargin> marginByIdentifier, ConcentrationRiskGroup concentrationRiskClass) {
+        super(LEVEL, bucketClass, margin, marginByIdentifier);
+        this.bucketClass = bucketClass;
+        this.concentrationRiskClass = concentrationRiskClass;
+    }
 
-  public ConcentrationRiskGroup getBucketConcentrationClass() {
-    return Optional.ofNullable(concentrationRiskClass).orElse(ConcentrationRiskGroup.buildWithConcentrationOfOne(null));
-  }
+    public BucketClass getBucketClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  // UTIL FUNCTIONS
+    public static BucketMargin calculate(RiskClass riskClass, SensitivityClass sensitivityClass, BucketClass bucketClass, List<Sensitivity> sensitivities, Map<SensitivityIdentifier, ConcentrationRiskGroup> concentrationClasses, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static List<WeightingMargin> getWeightingMargin(List<Sensitivity> sensitivities, Function<SensitivityIdentifier, ConcentrationRiskGroup> convert, SimmConfig config) {
-    return ListUtils.groupBy(sensitivities, SensitivityIdentifier::determineRiskFactor).entrySet().stream()
-        .map(group -> WeightingMargin.calculate(WeightingClass.determineWeightingClass(group.getKey()), group.getValue(), convert.apply(group.getKey()), config))
-        .collect(Collectors.toList());
-  }
+    public static BucketMargin calculate(RiskClass riskClass, SensitivityClass sensitivityClass, BucketClass bucketClass, List<Sensitivity> sensitivities, ConcentrationRiskGroup one, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static BigDecimal sumCorrelatedForWeight(List<WeightingMargin> margins, BiFunction<WeightingClass, WeightingClass, BigDecimal> correlate) {
-    return MarginUtils.sumCorrelated(margins, WeightingMargin::getMargin, correlate);
-  }
+    public ConcentrationRiskGroup getBucketConcentrationClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    // UTIL FUNCTIONS
+    public static List<WeightingMargin> getWeightingMargin(List<Sensitivity> sensitivities, Function<SensitivityIdentifier, ConcentrationRiskGroup> convert, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static BigDecimal sumCorrelatedForWeight(List<WeightingMargin> margins, BiFunction<WeightingClass, WeightingClass, BigDecimal> correlate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

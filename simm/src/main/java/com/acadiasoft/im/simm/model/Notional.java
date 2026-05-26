@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model;
 
 import com.acadiasoft.im.base.model.amount.CurrencyAmount;
@@ -27,19 +26,17 @@ import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
 
 public interface Notional extends CurrencyAmount {
 
-  String getRiskType();
+    String getRiskType();
 
-  String getQualifier();
+    String getQualifier();
 
-  String getNotionalProduct();
+    String getNotionalProduct();
 
-  public static Sensitivity of(String product, String amount, String amountCurrency, String amountUsd) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_NOTIONAL, product, null, null, null, amount, amountCurrency, amountUsd);
-  }
+    public static Sensitivity of(String product, String amount, String amountCurrency, String amountUsd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Sensitivity of(Notional notional) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_NOTIONAL, notional.getNotionalProduct(), null, null, null, notional.getAmountAsString(), notional.getAmountCurrency(),
-        notional.getAmountUsdAsString());
-  }
-
+    public static Sensitivity of(Notional notional) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

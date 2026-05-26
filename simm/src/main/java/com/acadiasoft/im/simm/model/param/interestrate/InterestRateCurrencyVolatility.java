@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.interestrate;
 
 import java.util.Arrays;
@@ -27,37 +26,33 @@ import java.util.List;
 
 /**
  * @author joe.peterson
- *
  */
 public enum InterestRateCurrencyVolatility {
 
-  REGULAR(1, Arrays.asList("USD", "EUR", "GBP", "AUD", "CAD", "CHF", "DKK", "HKD", "KRW", "NOK", "NZD", "SEK", "SGD", "TWD")), //
-  LOW_VOLATILITY(2, Arrays.asList("JPY")), //
-  HIGH_VOLATILITY(3, null);
+    //
+    REGULAR(1, Arrays.asList("USD", "EUR", "GBP", "AUD", "CAD", "CHF", "DKK", "HKD", "KRW", "NOK", "NZD", "SEK", "SGD", "TWD")),
+    //
+    LOW_VOLATILITY(2, Arrays.asList("JPY")),
+    HIGH_VOLATILITY(3, null);
 
-  private final int bucket;
-  private final List<String> currencies;
+    private final int bucket;
 
-  private InterestRateCurrencyVolatility(int bucket, List<String> currencies) {
-    this.bucket = bucket;
-    this.currencies = currencies;
-  }
+    private final List<String> currencies;
 
-  public String getVolatilityType() {
-    return Integer.toString(bucket);
-  }
-
-  public List<String> getCurrencies() {
-    return currencies;
-  }
-
-  public static InterestRateCurrencyVolatility get(String currency) {
-    if (REGULAR.getCurrencies().contains(currency)) {
-      return InterestRateCurrencyVolatility.REGULAR;
-    } else if (LOW_VOLATILITY.getCurrencies().contains(currency)) {
-      return LOW_VOLATILITY;
-    } else {
-      return InterestRateCurrencyVolatility.HIGH_VOLATILITY;
+    private InterestRateCurrencyVolatility(int bucket, List<String> currencies) {
+        this.bucket = bucket;
+        this.currencies = currencies;
     }
-  }
+
+    public String getVolatilityType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public List<String> getCurrencies() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static InterestRateCurrencyVolatility get(String currency) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

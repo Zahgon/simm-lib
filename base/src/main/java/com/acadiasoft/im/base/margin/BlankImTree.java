@@ -19,26 +19,23 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.margin;
 
 import java.math.BigDecimal;
 import java.util.Collections;
 
 /**
- *
  * @author alec.stewart
  */
 public class BlankImTree extends TotalMargin {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  private BlankImTree() {
-    super(BigDecimal.ZERO, Collections.emptyList());
-  }
+    private BlankImTree() {
+        super(BigDecimal.ZERO, Collections.emptyList());
+    }
 
-  public static BlankImTree buildTree() {
-    return new BlankImTree();
-  }
-
+    public static BlankImTree buildTree() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

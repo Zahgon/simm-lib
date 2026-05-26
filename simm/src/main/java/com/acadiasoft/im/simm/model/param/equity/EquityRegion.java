@@ -19,27 +19,26 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.equity;
 
 /**
  * @author joe.peterson
- *
  */
 public enum EquityRegion {
 
-  EMERGING("Emerging Markets"), //
-  DEVELOPED("Developed Markets"), //
-  ALL("All");
+    //
+    EMERGING("Emerging Markets"),
+    //
+    DEVELOPED("Developed Markets"),
+    ALL("All");
 
-  private final String label;
+    private final String label;
 
-  private EquityRegion(String label) {
-    this.label = label;
-  }
+    private EquityRegion(String label) {
+        this.label = label;
+    }
 
-  public String getLabel() {
-    return label;
-  }
-
+    public String getLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

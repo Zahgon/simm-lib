@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.identifiers.BundleClass;
@@ -28,49 +27,37 @@ import com.acadiasoft.im.simm.model.param.interestrate.InterestRateCurrencyVolat
 
 public class BucketClass extends BundleClass {
 
-  private static final long serialVersionUID = 1L;
-  private final BucketType type;
-  private final String bucketName;
+    private static final long serialVersionUID = 1L;
 
-  private BucketClass(BucketType type, String bucketName) {
-    super(bucketName);
-    this.bucketName = bucketName;
-    this.type = type;
-  }
+    private final BucketType type;
 
-  public BucketType getBucketType() {
-    return type;
-  }
+    private final String bucketName;
 
-  public String getBucketName() {
-    // Name is a unique identifier
-    return bucketName;
-  }
-
-  public static BucketClass determineBucketClass(RiskClass riskClass, String qualifier, String bucket) {
-    if (riskClass.equals(RiskClass.FX)) {
-      String volatilityNumber = FXCurrencyVolatility.get(qualifier).getVolatilityType();
-      return new BucketClass(BucketType.determineBucketType(riskClass, volatilityNumber), qualifier);
-    } else if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-      String volatilityNumber = InterestRateCurrencyVolatility.get(qualifier).getVolatilityType();
-      return new BucketClass(BucketType.determineBucketType(riskClass, volatilityNumber), qualifier);
-    } else {
-      return new BucketClass(BucketType.determineBucketType(riskClass, bucket), bucket);
+    private BucketClass(BucketType type, String bucketName) {
+        super(bucketName);
+        this.bucketName = bucketName;
+        this.type = type;
     }
-  }
 
-  @Override
-  public boolean equals(Object obj) {
-    if (!(obj instanceof BucketClass)) {
-      return false;
-    } else {
-      BucketClass other = (BucketClass) obj;
-      return type.equals(other.getBucketType()) && bucketName.equalsIgnoreCase(other.getBucketName());
+    public BucketType getBucketType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  @Override
-  public int hashCode() {
-    return type.hashCode() + 17 * bucketName.hashCode();
-  }
+    public String getBucketName() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static BucketClass determineBucketClass(RiskClass riskClass, String qualifier, String bucket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public int hashCode() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

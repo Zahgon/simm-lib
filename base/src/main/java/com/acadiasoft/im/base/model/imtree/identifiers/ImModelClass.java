@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
@@ -27,32 +26,28 @@ import org.apache.commons.lang3.StringUtils;
 
 public enum ImModelClass implements MarginIdentifier {
 
-  SIMM("SIMM-P"), SCHEDULE("Schedule");
+    SIMM("SIMM-P"), SCHEDULE("Schedule");
 
-  private final static String SIMM1 = "SIMM-P";
-  private final static String SIMM2 = "SIMM";
-  private final static String SCHEDULE1 = "Schedule";
-  private final static String UNKNOWN = "Found unknown model string: [%s]!";
+    private final static String SIMM1 = "SIMM-P";
 
-  private final String name;
+    private final static String SIMM2 = "SIMM";
 
-  private ImModelClass(String name) {
-    this.name = name;
-  }
+    private final static String SCHEDULE1 = "Schedule";
 
-  @Override
-  public String getMarginIdentifier() {
-    return name;
-  }
+    private final static String UNKNOWN = "Found unknown model string: [%s]!";
 
-  public static ImModelClass determineModelClass(String model) {
-    if (StringUtils.equalsIgnoreCase(model, SIMM1) || StringUtils.equalsIgnoreCase(model, SIMM2)) {
-      return SIMM;
-    } else if (StringUtils.equalsIgnoreCase(SCHEDULE1, model)) {
-      return SCHEDULE;
+    private final String name;
+
+    private ImModelClass(String name) {
+        this.name = name;
     }
 
-    throw new IllegalStateException(String.format(UNKNOWN, model));
-  }
+    @Override
+    public String getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    public static ImModelClass determineModelClass(String model) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

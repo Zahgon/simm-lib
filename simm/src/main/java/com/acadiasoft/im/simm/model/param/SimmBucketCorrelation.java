@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param;
 
 import com.acadiasoft.im.simm.config.HoldingPeriod;
@@ -38,47 +37,13 @@ import com.acadiasoft.im.simm.model.param.fx.FXCorrelation;
 import com.acadiasoft.im.simm.model.param.fx.FXCorrelation1d;
 import com.acadiasoft.im.simm.model.param.interestrate.InterestRateCorrelation;
 import com.acadiasoft.im.simm.model.param.interestrate.InterestRateCorrelation1d;
-
 import java.math.BigDecimal;
 
 public interface SimmBucketCorrelation {
 
-  public static BigDecimal get(RiskClass riskClass, BucketClass r, BucketClass s, SimmConfig config) {
-    if (config.holdingPeriod().equals(HoldingPeriod.TEN_DAY)) {
-      if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-        return new InterestRateCorrelation().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.CREDIT_QUALIFYING)) {
-        return new CreditQualifyingCorrelation().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.CREDIT_NON_QUALIFYING)) {
-        return new CreditNonQualifyingCorrelation().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.EQUITY)) {
-        return new EquityCorrelation().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.COMMODITY)) {
-        return new CommodityCorrelation().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.FX)) {
-        return new FXCorrelation().getBucketCorrelation(config.calculationCurrency(), r, s);
-      } else {
-        throw new IllegalStateException("tried to get a threshold for unknown risk class: [" + riskClass + "]!");
-      }
-    } else {
-      if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-        return new InterestRateCorrelation1d().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.CREDIT_QUALIFYING)) {
-        return new CreditQualifyingCorrelation1d().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.CREDIT_NON_QUALIFYING)) {
-        return new CreditNonQualifyingCorrelation1d().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.EQUITY)) {
-        return new EquityCorrelation1d().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.COMMODITY)) {
-        return new CommodityCorrelation1d().getBucketCorrelation(r, s);
-      } else if (riskClass.equals(RiskClass.FX)) {
-        return new FXCorrelation1d().getBucketCorrelation(config.calculationCurrency(), r, s);
-      } else {
-        throw new IllegalStateException("tried to get a threshold for unknown risk class: [" + riskClass + "]!");
-      }
+    public static BigDecimal get(RiskClass riskClass, BucketClass r, BucketClass s, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public BigDecimal getBucketCorrelation(BucketClass r, BucketClass s);
-
+    public BigDecimal getBucketCorrelation(BucketClass r, BucketClass s);
 }

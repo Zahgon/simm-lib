@@ -19,41 +19,33 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model;
 
 import com.acadiasoft.im.base.model.amount.ValueAmount;
 import com.acadiasoft.im.base.util.BigDecimalUtils;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 
 public interface NotionalFactor extends Serializable, ValueAmount {
 
-  String BAD_CALL = "Risk type was not 'Param_AddOnNotionalFactor' as it was expected to be: [%s]";
+    String BAD_CALL = "Risk type was not 'Param_AddOnNotionalFactor' as it was expected to be: [%s]";
 
-  String getRiskType();
+    String getRiskType();
 
-  String getQualifier();
+    String getQualifier();
 
-  String getNotionalProduct();
+    String getNotionalProduct();
 
-  public static Sensitivity of(String productClass, String amount) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_NOTIONAL_FACTOR, productClass, null, null, null, amount, null, null);
-  }
-
-  public static Sensitivity of(NotionalFactor factor) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_NOTIONAL_FACTOR, factor.getNotionalProduct(), null, null, null, factor.getAmountAsString(), null, null);
-  }
-
-  default BigDecimal getPercentFactor() {
-    if (this.getRiskType().equalsIgnoreCase(AddOnSubType.ADD_ON_NOTIONAL_FACTOR)) {
-      // factor is number input from CRIF which needs to be converted to percent
-      return BigDecimalUtils.divideByOneHundred(this.getAmount());
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, this.getRiskType()));
+    public static Sensitivity of(String productClass, String amount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    public static Sensitivity of(NotionalFactor factor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default BigDecimal getPercentFactor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

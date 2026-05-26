@@ -19,59 +19,62 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.interestrate;
 
 import org.apache.commons.lang3.StringUtils;
-
 import java.util.Arrays;
 import java.util.List;
 
 /**
  * @author joe.peterson
- *
  */
 public enum InterestRateTenor {
 
-  _2W("2w"), //
-  _1M("1m"), //
-  _3M("3m"), //
-  _6M("6m"), //
-  _1Y("1y"), //
-  _2Y("2y"), //
-  _3Y("3y"), //
-  _5Y("5y"), //
-  _10Y("10y"), //
-  _15Y("15y"), //
-  _20Y("20y"), //
-  _30Y("30y");
+    //
+    _2W("2w"),
+    //
+    _1M("1m"),
+    //
+    _3M("3m"),
+    //
+    _6M("6m"),
+    //
+    _1Y("1y"),
+    //
+    _2Y("2y"),
+    //
+    _3Y("3y"),
+    //
+    _5Y("5y"),
+    //
+    _10Y("10y"),
+    //
+    _15Y("15y"),
+    //
+    _20Y("20y"),
+    _30Y("30y");
 
-  private static final List<InterestRateTenor> ALL = Arrays.asList(values());
+    private static final List<InterestRateTenor> ALL = Arrays.asList(values());
 
-  private final String tenor;
+    private final String tenor;
 
-  private InterestRateTenor(String label) {
-    this.tenor = label;
-  }
-
-  public String getTenor() {
-    return tenor;
-  }
-
-  public static int indexOf(InterestRateTenor r) {
-    return ALL.indexOf(r);
-  }
-
-  public static int indexOf(String tenor) {
-    return ALL.indexOf(getByTenor(tenor));
-  }
-
-  public static InterestRateTenor getByTenor(String tenor) {
-    for (InterestRateTenor interestRateTenor : values()) {
-      if (StringUtils.equalsIgnoreCase(interestRateTenor.getTenor(), tenor)) {
-        return interestRateTenor;
-      }
+    private InterestRateTenor(String label) {
+        this.tenor = label;
     }
-    return null;
-  }
+
+    public String getTenor() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static int indexOf(InterestRateTenor r) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static int indexOf(String tenor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public static InterestRateTenor getByTenor(String tenor) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,12 +19,10 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.utils;
 
 import com.acadiasoft.im.base.model.imtree.ImTree;
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
-
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.function.BiFunction;
@@ -32,20 +30,11 @@ import java.util.function.Function;
 
 /**
  * @author joe.peterson
- *
  */
 public class MarginUtils {
 
-  @SuppressWarnings({ "unchecked", "rawtypes" })
-  public static <E extends MarginIdentifier, T extends ImTree> BigDecimal sumCorrelated(List<T> margins, Function<T, BigDecimal> getMargin,
-      BiFunction<E, E, BigDecimal> correlate) {
-    return margins.stream() //
-        .map(one -> margins.stream() //
-            .filter(other -> !other.getMarginIdentifier().equals(one.getMarginIdentifier())) //
-            .map(other -> correlate.apply((E) one.getMarginIdentifier(), (E) other.getMarginIdentifier()) //
-                .multiply(getMargin.apply(one)) //
-                .multiply(getMargin.apply(other)))
-            .reduce(BigDecimal.ZERO, BigDecimal::add) //
-        ).reduce(BigDecimal.ZERO, BigDecimal::add);
-  }
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    public static <E extends MarginIdentifier, T extends ImTree> BigDecimal sumCorrelated(List<T> margins, Function<T, BigDecimal> getMargin, BiFunction<E, E, BigDecimal> correlate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

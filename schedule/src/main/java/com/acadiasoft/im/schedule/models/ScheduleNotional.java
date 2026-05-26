@@ -19,49 +19,34 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models;
 
 import com.acadiasoft.im.base.fx.FxRate;
 import com.acadiasoft.im.base.model.amount.CurrencyAmount;
 import com.acadiasoft.im.schedule.models.utils.ScheduleRiskType;
-
 import java.math.BigDecimal;
 
 public interface ScheduleNotional extends ScheduleIdentifier, CurrencyAmount {
 
-  static ScheduleSensitivity of(ScheduleNotional notional) {
-    return new DefaultScheduleSensitivity(notional.getTradeId(), notional.getProductClass(), ScheduleRiskType.SCHEDULE_NOTIONAL, notional.getValuationDateAsString(),
-        notional.getEndDateAsString(), notional.getAmountAsString(), notional.getAmountCurrency(), notional.getAmountUsdAsString());
-  }
-
-  String BAD_CALL = "Risk type was not 'Notional' as it was expected to be: [%s]";
-
-  default boolean isScheduleNotional() {
-    return ScheduleRiskType.SCHEDULE_NOTIONAL.equalsIgnoreCase(getRiskType());
-  }
-
-  default BigDecimal getNotional() {
-    if (getScheduleRiskIdentifier().equals(ScheduleRiskType.NOTIONAL)) {
-      return getAmount();
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, getRiskType()));
+    static ScheduleSensitivity of(ScheduleNotional notional) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  default String getNotionalCurrency() {
-    if (getScheduleRiskIdentifier().equals(ScheduleRiskType.NOTIONAL)) {
-      return getAmountCurrency();
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, getRiskType()));
-    }
-  }
+    String BAD_CALL = "Risk type was not 'Notional' as it was expected to be: [%s]";
 
-  default BigDecimal getNotionalInUsd(FxRate fx) {
-    if (getScheduleRiskIdentifier().equals(ScheduleRiskType.NOTIONAL)) {
-      return getAmountUsd(fx);
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, getRiskType()));
+    default boolean isScheduleNotional() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    default BigDecimal getNotional() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default String getNotionalCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default BigDecimal getNotionalInUsd(FxRate fx) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

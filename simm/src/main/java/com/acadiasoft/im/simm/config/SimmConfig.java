@@ -19,29 +19,27 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.config;
 
 import com.acadiasoft.im.base.fx.FxRate;
 
 public interface SimmConfig {
 
-  static SimmConfigBuilder Builder() {
-    return new DefaultSimmConfigBuilder();
-  }
+    static SimmConfigBuilder Builder() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  FxRate fxRate();
+    FxRate fxRate();
 
-  HoldingPeriod holdingPeriod();
+    HoldingPeriod holdingPeriod();
 
-  SimmCalculationType simmCalculationType();
+    SimmCalculationType simmCalculationType();
 
-  String calculationCurrency();
+    String calculationCurrency();
 
-  boolean useSingleProductClass();
+    boolean useSingleProductClass();
 
-  boolean countTradesPerLevel();
+    boolean countTradesPerLevel();
 
-  boolean enableConcentrationThreshold();
-
+    boolean enableConcentrationThreshold();
 }

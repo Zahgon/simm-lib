@@ -19,40 +19,37 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.cnq;
 
 import com.acadiasoft.im.simm.model.SensitivityIdentifier;
 import com.acadiasoft.im.simm.model.imtree.identifiers.BucketType;
 import com.acadiasoft.im.simm.model.param.SimmRiskWeight;
-
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class CreditNonQualifyingRiskWeight implements SimmRiskWeight {
 
-  private static final Map<BucketType, BigDecimal> WEIGHTS = new HashMap<>();
+    private static final Map<BucketType, BigDecimal> WEIGHTS = new HashMap<>();
 
-  static {
-    WEIGHTS.put(BucketType.CRNQ1, new BigDecimal("280"));
-    WEIGHTS.put(BucketType.CRNQ2, new BigDecimal("1300"));
-    WEIGHTS.put(BucketType.CRNQRESIDUAL, new BigDecimal("1300"));
-  }
-  private static final BigDecimal VEGA = new BigDecimal("0.74");
+    static {
+        WEIGHTS.put(BucketType.CRNQ1, new BigDecimal("280"));
+        WEIGHTS.put(BucketType.CRNQ2, new BigDecimal("1300"));
+        WEIGHTS.put(BucketType.CRNQRESIDUAL, new BigDecimal("1300"));
+    }
 
-  @Override
-  public BigDecimal getDeltaRiskWeight(SensitivityIdentifier s) {
-    return WEIGHTS.get(s.getBucketIdentifier().getBucketType());
-  }
+    private static final BigDecimal VEGA = new BigDecimal("0.74");
 
-  @Override
-  public BigDecimal getVegaRiskWeight(SensitivityIdentifier s) {
-    return VEGA;
-  }
+    @Override
+    public BigDecimal getDeltaRiskWeight(SensitivityIdentifier s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public BigDecimal getVegaRiskWeight(SensitivityIdentifier s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

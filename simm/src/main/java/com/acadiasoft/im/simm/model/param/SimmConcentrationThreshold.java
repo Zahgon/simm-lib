@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param;
 
 import com.acadiasoft.im.simm.model.SensitivityIdentifier;
@@ -31,50 +30,23 @@ import com.acadiasoft.im.simm.model.param.cq.CreditQualifyingConcentrationRisk;
 import com.acadiasoft.im.simm.model.param.equity.EquityConcentrationRisk;
 import com.acadiasoft.im.simm.model.param.fx.FXConcentrationRisk;
 import com.acadiasoft.im.simm.model.param.interestrate.InterestRateConcentrationRisk;
-
 import java.math.BigDecimal;
 
 public interface SimmConcentrationThreshold {
 
-  String BAD_CALL = "Called getThreshold from a non-concentration risk using sensitivity type: [%s]!";
+    String BAD_CALL = "Called getThreshold from a non-concentration risk using sensitivity type: [%s]!";
 
-  static BigDecimal getThreshold(SensitivityIdentifier identifier, String threshold) {
-    RiskClass riskClass = identifier.getRiskIdentifier();
-    SensitivityClass sensitivityClass = identifier.getSensitivityClass();
-    if (sensitivityClass.equals(SensitivityClass.VEGA)) {
-      return fromRiskClass(riskClass).getVegaThreshold(threshold);
-    } else if (sensitivityClass.equals(SensitivityClass.DELTA)) {
-      // NOTE: for FX sensitivities, the thresholds are at the sensitivity level, and identifier
-      //  must be the currency (qualifier) of the sensitivity
-      //  all other thresholds are at bucket level or risk class level
-      return fromRiskClass(riskClass).getDeltaThreshold(threshold);
-    } else {
-      throw new IllegalStateException(String.format(BAD_CALL, identifier.getSensitivityClass()));
+    static BigDecimal getThreshold(SensitivityIdentifier identifier, String threshold) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  String BAD_RISK_CLASS = "Tried to get a threshold for unknown risk class: [%s]!";
+    String BAD_RISK_CLASS = "Tried to get a threshold for unknown risk class: [%s]!";
 
-  static SimmConcentrationThreshold fromRiskClass(RiskClass riskClass) {
-    if (riskClass.equals(RiskClass.INTEREST_RATE)) {
-      return new InterestRateConcentrationRisk();
-    } else if (riskClass.equals(RiskClass.CREDIT_QUALIFYING)) {
-      return new CreditQualifyingConcentrationRisk();
-    } else if (riskClass.equals(RiskClass.CREDIT_NON_QUALIFYING)) {
-      return new CreditNonQualifyingConcentrationRisk();
-    } else if (riskClass.equals(RiskClass.EQUITY)) {
-      return new EquityConcentrationRisk();
-    } else if (riskClass.equals(RiskClass.COMMODITY)) {
-      return new CommodityConcentrationRisk();
-    } else if (riskClass.equals(RiskClass.FX)) {
-      return new FXConcentrationRisk();
-    } else {
-      throw new IllegalStateException(String.format(BAD_RISK_CLASS, riskClass));
+    static SimmConcentrationThreshold fromRiskClass(RiskClass riskClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
-  public BigDecimal getDeltaThreshold(String threshold);
+    public BigDecimal getDeltaThreshold(String threshold);
 
-  public BigDecimal getVegaThreshold(String threshold);
-
+    public BigDecimal getVegaThreshold(String threshold);
 }

@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model;
 
 import com.acadiasoft.im.base.model.amount.CurrencyAmount;
@@ -27,12 +26,11 @@ import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
 
 public interface FixedAmount extends CurrencyAmount {
 
-  public static Sensitivity of(String amount, String amountCurrency, String amountUsd) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_FIXED_AMOUNT, null, null, null, null, amount, amountCurrency, amountUsd);
-  }
+    public static Sensitivity of(String amount, String amountCurrency, String amountUsd) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  public static Sensitivity of(FixedAmount fixedAmount) {
-    return new DefaultSensitivity(null, AddOnSubType.ADD_ON_FIXED_AMOUNT, null, null, null, null, fixedAmount.getAmountAsString(), fixedAmount.getAmountCurrency(),
-        fixedAmount.getAmountUsdAsString());
-  }
+    public static Sensitivity of(FixedAmount fixedAmount) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

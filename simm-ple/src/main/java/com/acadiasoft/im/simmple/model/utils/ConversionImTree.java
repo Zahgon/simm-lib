@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simmple.model.utils;
 
 import com.acadiasoft.im.base.fx.FxRate;
@@ -30,86 +29,77 @@ import com.acadiasoft.im.simmple.config.ImRole;
 import com.acadiasoft.im.simmple.config.SimmpleConfig;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- *
  * Swaps sign and currency of the input ImTree object
  *
  * @author alec.stewart
  * @author joe.peterson
- *
  */
 public class ConversionImTree implements ImTree<BasicIdentifier, ConversionImTree> {
 
-  private static final long serialVersionUID = 1L;
-  private final String level;
-  private final BigDecimal margin;
-  private final String identifier;
-  private final List<ConversionImTree> children;
+    private static final long serialVersionUID = 1L;
 
-  @JsonCreator
-  public ConversionImTree(@JsonProperty("level") String level, @JsonProperty("label") String label, @JsonProperty("margin") BigDecimal margin,
-      @JsonProperty("children") List<ConversionImTree> children) {
-    this.level = level;
-    this.margin = margin;
-    this.identifier = label;
-    this.children = new ArrayList<>(children);
-  }
+    private final String level;
 
-  @SuppressWarnings({ "rawtypes", "unchecked" })
-  public ConversionImTree(ImTree<? extends MarginIdentifier, ? extends ImTree> tree) {
-    this.level = tree.getTreeLevel();
-    this.margin = tree.getMargin();
-    this.identifier = tree.getMarginIdentifier().getMarginIdentifier();
-    this.children = tree.getChildren().stream()
+    private final BigDecimal margin;
 
-        .map(t -> new ConversionImTree((ImTree<MarginIdentifier, ImTree>) t)) //
-        .collect(Collectors.toList());
-  }
+    private final String identifier;
 
-  public ConversionImTree convert(ImRole role, FxRate fx, String from, String to) {
-    List<ConversionImTree> newChildren = this.getChildren().stream() //
-        .map(c -> c.convert(role, fx, from, to)) //
-        .collect(Collectors.toList());
-    BigDecimal convertedMargin = fx.convert(this.getMargin(), from, to).abs();
-    if (role.equals(ImRole.PLEDGOR))
-      convertedMargin = convertedMargin.negate(); // we want to display pledgor im as negative
-    return new ConversionImTree(level, identifier, convertedMargin, newChildren);
-  }
+    private final List<ConversionImTree> children;
 
-  @SuppressWarnings("rawtypes")
-  public static ConversionImTree convert(ImTree<? extends MarginIdentifier, ? extends ImTree> tree, SimmpleConfig config) {
-    return new ConversionImTree(tree).convert(config.imRole(), config.fxRate(), FxRate.USD, config.resultCurrency());
-  }
+    @JsonCreator
+    public ConversionImTree(@JsonProperty("level") String level, @JsonProperty("label") String label, @JsonProperty("margin") BigDecimal margin, @JsonProperty("children") List<ConversionImTree> children) {
+        this.level = level;
+        this.margin = margin;
+        this.identifier = label;
+        this.children = new ArrayList<>(children);
+    }
 
-  @Override
-  public BasicIdentifier getMarginIdentifier() {
-    return new BasicIdentifier(identifier);
-  }
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public ConversionImTree(ImTree<? extends MarginIdentifier, ? extends ImTree> tree) {
+        this.level = tree.getTreeLevel();
+        this.margin = tree.getMargin();
+        this.identifier = tree.getMarginIdentifier().getMarginIdentifier();
+        this.children = tree.getChildren().stream().map(//
+        t -> new ConversionImTree((ImTree<MarginIdentifier, ImTree>) t)).collect(Collectors.toList());
+    }
 
-  @Override
-  public String getIdentifierLabel() {
-    return identifier;
-  }
+    public ConversionImTree convert(ImRole role, FxRate fx, String from, String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigDecimal getMargin() {
-    return margin;
-  }
+    @SuppressWarnings("rawtypes")
+    public static ConversionImTree convert(ImTree<? extends MarginIdentifier, ? extends ImTree> tree, SimmpleConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public List<ConversionImTree> getChildren() {
-    return new ArrayList<>(children);
-  }
+    @Override
+    public BasicIdentifier getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public String getTreeLevel() {
-    return level;
-  }
+    @Override
+    public String getIdentifierLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public BigDecimal getMargin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<ConversionImTree> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getTreeLevel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

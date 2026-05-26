@@ -19,22 +19,22 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.model.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
 
 public class BasicIdentifier implements MarginIdentifier {
 
-  private static final long serialVersionUID = 1L;
-  private final String label;
+    private static final long serialVersionUID = 1L;
 
-  public BasicIdentifier(String label) {
-    this.label = label;
-  }
+    private final String label;
 
-  @Override
-  public String getMarginIdentifier() {
-    return label;
-  }
+    public BasicIdentifier(String label) {
+        this.label = label;
+    }
+
+    @Override
+    public String getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

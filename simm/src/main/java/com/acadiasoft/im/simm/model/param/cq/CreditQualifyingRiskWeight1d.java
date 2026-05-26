@@ -19,51 +19,47 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.cq;
 
 import com.acadiasoft.im.simm.model.SensitivityIdentifier;
 import com.acadiasoft.im.simm.model.imtree.identifiers.BucketType;
 import com.acadiasoft.im.simm.model.param.SimmRiskWeight;
-
 import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class CreditQualifyingRiskWeight1d implements SimmRiskWeight {
 
-  private static final Map<BucketType, BigDecimal> WEIGHTS = new HashMap<>();
+    private static final Map<BucketType, BigDecimal> WEIGHTS = new HashMap<>();
 
-  static {
-    WEIGHTS.put(BucketType.CRQ1, new BigDecimal("21"));
-    WEIGHTS.put(BucketType.CRQ2, new BigDecimal("27"));
-    WEIGHTS.put(BucketType.CRQ3, new BigDecimal("16"));
-    WEIGHTS.put(BucketType.CRQ4, new BigDecimal("12"));
-    WEIGHTS.put(BucketType.CRQ5, new BigDecimal("14"));
-    WEIGHTS.put(BucketType.CRQ6, new BigDecimal("12"));
-    WEIGHTS.put(BucketType.CRQ7, new BigDecimal("48"));
-    WEIGHTS.put(BucketType.CRQ8, new BigDecimal("144"));
-    WEIGHTS.put(BucketType.CRQ9, new BigDecimal("51"));
-    WEIGHTS.put(BucketType.CRQ10, new BigDecimal("53"));
-    WEIGHTS.put(BucketType.CRQ11, new BigDecimal("38"));
-    WEIGHTS.put(BucketType.CRQ12, new BigDecimal("57"));
-    WEIGHTS.put(BucketType.CRQRESIDUAL, new BigDecimal("144"));
-  }
+    static {
+        WEIGHTS.put(BucketType.CRQ1, new BigDecimal("21"));
+        WEIGHTS.put(BucketType.CRQ2, new BigDecimal("27"));
+        WEIGHTS.put(BucketType.CRQ3, new BigDecimal("16"));
+        WEIGHTS.put(BucketType.CRQ4, new BigDecimal("12"));
+        WEIGHTS.put(BucketType.CRQ5, new BigDecimal("14"));
+        WEIGHTS.put(BucketType.CRQ6, new BigDecimal("12"));
+        WEIGHTS.put(BucketType.CRQ7, new BigDecimal("48"));
+        WEIGHTS.put(BucketType.CRQ8, new BigDecimal("144"));
+        WEIGHTS.put(BucketType.CRQ9, new BigDecimal("51"));
+        WEIGHTS.put(BucketType.CRQ10, new BigDecimal("53"));
+        WEIGHTS.put(BucketType.CRQ11, new BigDecimal("38"));
+        WEIGHTS.put(BucketType.CRQ12, new BigDecimal("57"));
+        WEIGHTS.put(BucketType.CRQRESIDUAL, new BigDecimal("144"));
+    }
 
-  private static final BigDecimal VEGA = new BigDecimal("0.085");
+    private static final BigDecimal VEGA = new BigDecimal("0.085");
 
-  @Override
-  public BigDecimal getDeltaRiskWeight(SensitivityIdentifier s) {
-    return WEIGHTS.get(s.getBucketIdentifier().getBucketType());
-  }
+    @Override
+    public BigDecimal getDeltaRiskWeight(SensitivityIdentifier s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public BigDecimal getVegaRiskWeight(SensitivityIdentifier s) {
-    return VEGA;
-  }
-
+    @Override
+    public BigDecimal getVegaRiskWeight(SensitivityIdentifier s) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

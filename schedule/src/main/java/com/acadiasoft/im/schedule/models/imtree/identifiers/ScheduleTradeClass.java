@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
@@ -28,13 +27,13 @@ import com.acadiasoft.im.schedule.models.ScheduleIdentifier;
 
 public class ScheduleTradeClass extends DefaultScheduleIdentifier implements MarginIdentifier {
 
-  private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-  private ScheduleTradeClass(ScheduleIdentifier identifier) {
-    super(identifier, null);
-  }
+    private ScheduleTradeClass(ScheduleIdentifier identifier) {
+        super(identifier, null);
+    }
 
-  public static ScheduleTradeClass determineWeightingClass(ScheduleIdentifier identifier) {
-    return new ScheduleTradeClass(identifier);
-  }
+    public static ScheduleTradeClass determineWeightingClass(ScheduleIdentifier identifier) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

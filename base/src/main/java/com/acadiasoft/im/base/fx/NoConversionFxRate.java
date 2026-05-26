@@ -19,19 +19,17 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.fx;
 
 import java.math.BigDecimal;
 
 /**
- *
  * @author alec.stewart
  */
 public class NoConversionFxRate implements FxRate {
 
-  @Override
-  public BigDecimal convert(BigDecimal amount, String from, String to) {
-    return amount;
-  }
+    @Override
+    public BigDecimal convert(BigDecimal amount, String from, String to) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

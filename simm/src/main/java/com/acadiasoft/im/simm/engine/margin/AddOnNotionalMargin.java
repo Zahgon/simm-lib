@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.engine.margin;
 
 import com.acadiasoft.im.base.margin.GroupMargin;
@@ -30,7 +29,6 @@ import com.acadiasoft.im.simm.model.NotionalFactor;
 import com.acadiasoft.im.simm.model.Sensitivity;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubClass;
 import com.acadiasoft.im.simm.model.imtree.identifiers.AddOnSubType;
-
 import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.List;
@@ -40,26 +38,15 @@ import java.util.stream.Collectors;
 
 public class AddOnNotionalMargin extends GroupMargin {
 
-  private static final long serialVersionUID = 1L;
-  private static final String LEVEL = "4.AddOnNotional";
+    private static final long serialVersionUID = 1L;
 
-  private AddOnNotionalMargin(AddOnSubClass addOnSubClass, BigDecimal margin) {
-    super(LEVEL, addOnSubClass, margin, Collections.emptyList());
-  }
+    private static final String LEVEL = "4.AddOnNotional";
 
-  public static AddOnNotionalMargin calculate(List<Sensitivity> notionalAddOns, SimmConfig config) {
-    AddOnSubClass subClass = AddOnSubClass.determineAddOnSubClass(AddOnSubType.NOTIONAL, AddOnSubType.NOTIONAL.getMarginIdentifier());
-    Map<String, NotionalFactor> factors = notionalAddOns.stream().filter(sensitivity -> sensitivity.getRiskType().equalsIgnoreCase(AddOnSubType.ADD_ON_NOTIONAL_FACTOR))
-        .collect(Collectors.toMap(NotionalFactor::getNotionalProduct, Function.identity()));
-    Map<String, List<Notional>> notionals = notionalAddOns.stream().filter(sensitivity -> sensitivity.getRiskType().equalsIgnoreCase(AddOnSubType.ADD_ON_NOTIONAL))
-        .collect(Collectors.groupingBy(Notional::getNotionalProduct, Collectors.toList()));
-    BigDecimal notionalMargin = factors.keySet().stream().filter(notionals::containsKey).map(product -> {
-      BigDecimal factor = factors.get(product).getPercentFactor();
-      BigDecimal productNotional = BigDecimalUtils.sum(notionals.get(product), n -> n.getAmountUsd(config.fxRate()).abs());
-      return factor.multiply(productNotional);
-    }).reduce(BigDecimal.ZERO, BigDecimal::add);
+    private AddOnNotionalMargin(AddOnSubClass addOnSubClass, BigDecimal margin) {
+        super(LEVEL, addOnSubClass, margin, Collections.emptyList());
+    }
 
-    return new AddOnNotionalMargin(subClass, notionalMargin);
-  }
-
+    public static AddOnNotionalMargin calculate(List<Sensitivity> notionalAddOns, SimmConfig config) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

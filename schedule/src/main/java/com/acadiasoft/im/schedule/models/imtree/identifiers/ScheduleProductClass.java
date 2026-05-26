@@ -19,33 +19,37 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models.imtree.identifiers;
 
 import com.acadiasoft.im.base.model.imtree.identifiers.SiloClass;
-
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 public class ScheduleProductClass extends SiloClass {
 
-  private static final long serialVersionUID = 1L;
-  public static final ScheduleProductClass FX = new ScheduleProductClass("FX");
-  public static final ScheduleProductClass RATES = new ScheduleProductClass("Rates");
-  public static final ScheduleProductClass CREDIT = new ScheduleProductClass("Credit");
-  public static final ScheduleProductClass COMMODITY = new ScheduleProductClass("Commodity");
-  public static final ScheduleProductClass EQUITY = new ScheduleProductClass("Equity");
-  public static final ScheduleProductClass OTHER = new ScheduleProductClass("Other");
+    private static final long serialVersionUID = 1L;
 
-  private static final String UNKNOWN = "Tried to get a product for an unknown label: [%s]";
-  private static final Supplier<Stream<ScheduleProductClass>> ALL = () -> Stream.of(FX, RATES, CREDIT, COMMODITY, EQUITY, OTHER);
+    public static final ScheduleProductClass FX = new ScheduleProductClass("FX");
 
-  private ScheduleProductClass(String label) {
-    super(label);
-  }
+    public static final ScheduleProductClass RATES = new ScheduleProductClass("Rates");
 
-  public static ScheduleProductClass determineProductClass(String productClass) {
-    return ALL.get().filter(product -> product.label.equalsIgnoreCase(productClass)).findAny().orElseThrow(() -> new IllegalStateException(String.format(UNKNOWN, productClass)));
-  }
+    public static final ScheduleProductClass CREDIT = new ScheduleProductClass("Credit");
 
+    public static final ScheduleProductClass COMMODITY = new ScheduleProductClass("Commodity");
+
+    public static final ScheduleProductClass EQUITY = new ScheduleProductClass("Equity");
+
+    public static final ScheduleProductClass OTHER = new ScheduleProductClass("Other");
+
+    private static final String UNKNOWN = "Tried to get a product for an unknown label: [%s]";
+
+    private static final Supplier<Stream<ScheduleProductClass>> ALL = () -> Stream.of(FX, RATES, CREDIT, COMMODITY, EQUITY, OTHER);
+
+    private ScheduleProductClass(String label) {
+        super(label);
+    }
+
+    public static ScheduleProductClass determineProductClass(String productClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -19,40 +19,33 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simmple.config;
 
 import java.io.Serializable;
 
 /**
- *
  * The role of the calculation
  *
  * @author alec.stewart
- *
  */
 public enum ImRole implements Serializable {
 
-  SECURED("Secured"), //
-  PLEDGOR("Pledgor");
+    //
+    SECURED("Secured"),
+    PLEDGOR("Pledgor");
 
-  private final String role;
+    private final String role;
 
-  ImRole(String role) {
-    this.role = role;
-  }
-
-  public ImRole swapRole() {
-    if (this.equals(SECURED)) {
-      return PLEDGOR;
-    } else {
-      return SECURED;
+    ImRole(String role) {
+        this.role = role;
     }
-  }
 
-  @Override
-  public String toString() {
-    return this.role;
-  }
+    public ImRole swapRole() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String toString() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

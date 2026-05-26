@@ -19,13 +19,11 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.model.param.equity;
 
 import com.acadiasoft.im.simm.model.ConcentrationRiskGroup;
 import com.acadiasoft.im.simm.model.param.SimmConcentrationThreshold;
 import org.apache.commons.lang3.StringUtils;
-
 import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -34,62 +32,65 @@ import java.util.Map;
 
 /**
  * @author joe.peterson
- *
  */
 public class EquityConcentrationRisk implements SimmConcentrationThreshold {
 
-  private static final List<String> EMERGING_MARKETS_LARGE = Arrays.asList("1", "2", "3", "4");
-  private static final List<String> DEVELOPED_MARKETS_LARGE = Arrays.asList("5", "6", "7", "8");
-  private static final List<String> EMERGING_MARKETS_SMALL = Arrays.asList("9");
-  private static final List<String> DEVELOPED_MARKETS_SMALL = Arrays.asList("10");
-  private static final List<String> INDEXES_FUNDS_ETF_VOLINDEXES = Arrays.asList("11", "12");
-  private static final List<String> NOT_CLASSIFIED = Arrays.asList("Residual");
+    private static final List<String> EMERGING_MARKETS_LARGE = Arrays.asList("1", "2", "3", "4");
 
-  private static final Map<List<String>, BigDecimal> DELTA_THRESHOLD = new HashMap<>();
-  private static final Map<List<String>, BigDecimal> VEGA_THRESHOLD = new HashMap<>();
+    private static final List<String> DEVELOPED_MARKETS_LARGE = Arrays.asList("5", "6", "7", "8");
 
-  static {
-    DELTA_THRESHOLD.put(EMERGING_MARKETS_LARGE, new BigDecimal("10").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(DEVELOPED_MARKETS_LARGE, new BigDecimal("21").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(EMERGING_MARKETS_SMALL, new BigDecimal("1.4").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(DEVELOPED_MARKETS_SMALL, new BigDecimal("0.6").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(INDEXES_FUNDS_ETF_VOLINDEXES, new BigDecimal("2100").multiply(ConcentrationRiskGroup.MM));
-    DELTA_THRESHOLD.put(NOT_CLASSIFIED, new BigDecimal("0.6").multiply(ConcentrationRiskGroup.MM));
-    
-    VEGA_THRESHOLD.put(EMERGING_MARKETS_LARGE, new BigDecimal("210").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(DEVELOPED_MARKETS_LARGE, new BigDecimal("1300").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(EMERGING_MARKETS_SMALL, new BigDecimal("40").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(DEVELOPED_MARKETS_SMALL, new BigDecimal("200").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(INDEXES_FUNDS_ETF_VOLINDEXES, new BigDecimal("5900").multiply(ConcentrationRiskGroup.MM));
-    VEGA_THRESHOLD.put(NOT_CLASSIFIED, new BigDecimal("40").multiply(ConcentrationRiskGroup.MM));
-  }
+    private static final List<String> EMERGING_MARKETS_SMALL = Arrays.asList("9");
 
-  @Override
-  public BigDecimal getDeltaThreshold(String bucket) {
-    return DELTA_THRESHOLD.get(determineDesignation(bucket));
-  }
+    private static final List<String> DEVELOPED_MARKETS_SMALL = Arrays.asList("10");
 
-  @Override
-  public BigDecimal getVegaThreshold(String bucket) {
-    return VEGA_THRESHOLD.get(determineDesignation(bucket));
-  }
+    private static final List<String> INDEXES_FUNDS_ETF_VOLINDEXES = Arrays.asList("11", "12");
 
-  private List<String> determineDesignation(String bucket) {
-    if (EMERGING_MARKETS_LARGE.contains(bucket)) {
-      return EMERGING_MARKETS_LARGE;
-    } else if (EMERGING_MARKETS_SMALL.contains(bucket)) {
-      return EMERGING_MARKETS_SMALL;
-    } else if (DEVELOPED_MARKETS_LARGE.contains(bucket)) {
-      return DEVELOPED_MARKETS_LARGE;
-    } else if (DEVELOPED_MARKETS_SMALL.contains(bucket)) {
-      return DEVELOPED_MARKETS_SMALL;
-    } else if (INDEXES_FUNDS_ETF_VOLINDEXES.contains(bucket)) {
-      return INDEXES_FUNDS_ETF_VOLINDEXES;
-    } else if (StringUtils.equalsIgnoreCase(bucket, "Residual")) {
-      return NOT_CLASSIFIED;
-    } else {
-      throw new RuntimeException("found org.acadiasoft.simm.model.params.equity bucket not in designations: " + bucket);
+    private static final List<String> NOT_CLASSIFIED = Arrays.asList("Residual");
+
+    private static final Map<List<String>, BigDecimal> DELTA_THRESHOLD = new HashMap<>();
+
+    private static final Map<List<String>, BigDecimal> VEGA_THRESHOLD = new HashMap<>();
+
+    static {
+        DELTA_THRESHOLD.put(EMERGING_MARKETS_LARGE, new BigDecimal("10").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(DEVELOPED_MARKETS_LARGE, new BigDecimal("21").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(EMERGING_MARKETS_SMALL, new BigDecimal("1.4").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(DEVELOPED_MARKETS_SMALL, new BigDecimal("0.6").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(INDEXES_FUNDS_ETF_VOLINDEXES, new BigDecimal("2100").multiply(ConcentrationRiskGroup.MM));
+        DELTA_THRESHOLD.put(NOT_CLASSIFIED, new BigDecimal("0.6").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(EMERGING_MARKETS_LARGE, new BigDecimal("210").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(DEVELOPED_MARKETS_LARGE, new BigDecimal("1300").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(EMERGING_MARKETS_SMALL, new BigDecimal("40").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(DEVELOPED_MARKETS_SMALL, new BigDecimal("200").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(INDEXES_FUNDS_ETF_VOLINDEXES, new BigDecimal("5900").multiply(ConcentrationRiskGroup.MM));
+        VEGA_THRESHOLD.put(NOT_CLASSIFIED, new BigDecimal("40").multiply(ConcentrationRiskGroup.MM));
     }
-  }
 
+    @Override
+    public BigDecimal getDeltaThreshold(String bucket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal getVegaThreshold(String bucket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    private List<String> determineDesignation(String bucket) {
+        if (EMERGING_MARKETS_LARGE.contains(bucket)) {
+            return EMERGING_MARKETS_LARGE;
+        } else if (EMERGING_MARKETS_SMALL.contains(bucket)) {
+            return EMERGING_MARKETS_SMALL;
+        } else if (DEVELOPED_MARKETS_LARGE.contains(bucket)) {
+            return DEVELOPED_MARKETS_LARGE;
+        } else if (DEVELOPED_MARKETS_SMALL.contains(bucket)) {
+            return DEVELOPED_MARKETS_SMALL;
+        } else if (INDEXES_FUNDS_ETF_VOLINDEXES.contains(bucket)) {
+            return INDEXES_FUNDS_ETF_VOLINDEXES;
+        } else if (StringUtils.equalsIgnoreCase(bucket, "Residual")) {
+            return NOT_CLASSIFIED;
+        } else {
+            throw new RuntimeException("found org.acadiasoft.simm.model.params.equity bucket not in designations: " + bucket);
+        }
+    }
 }

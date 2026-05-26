@@ -19,68 +19,58 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.schedule.models;
 
 import com.acadiasoft.im.schedule.models.imtree.identifiers.ScheduleProductClass;
 import com.acadiasoft.im.schedule.models.utils.ScheduleRiskType;
-
 import java.time.LocalDate;
 
 public interface ScheduleIdentifier {
 
-  // -------------------- interface methods -----------------------
+    // -------------------- interface methods -----------------------
+    String getTradeId();
 
-  String getTradeId();
+    String getProductClass();
 
-  String getProductClass();
+    String getRiskType();
 
-  String getRiskType();
+    String getValuationDateAsString();
 
-  String getValuationDateAsString();
+    String getEndDateAsString();
 
-  String getEndDateAsString();
-
-  // -------------------- default util methods --------------------
-
-  default LocalDate getValuationDate() {
-    return LocalDate.parse(getValuationDateAsString());
-  }
-
-  default LocalDate getEndDate() {
-    return LocalDate.parse(getEndDateAsString());
-  }
-
-  default ScheduleProductClass getScheduleProductClass() {
-    return ScheduleProductClass.determineProductClass(getProductClass());
-  }
-
-  default ScheduleRiskType getScheduleRiskIdentifier() {
-    return ScheduleRiskType.determineByRiskType(getRiskType());
-  }
-
-  default ScheduleIdentifier getScheduleTradeIdentifier() {
-    return new DefaultScheduleIdentifier(this.getTradeId(), this.getProductClass(), this.getRiskType(), this.getValuationDateAsString(), this.getEndDateAsString());
-  }
-
-  // --------------------- default check methods -------------------
-
-  String MISSING_FORMAT = "The %s for this schedule sensitivity was missing (i.e. null or empty)";
-  String TRADE_ID_MISSING = String.format(MISSING_FORMAT, "tradeId");
-  String PRODUCT_MISSING = String.format(MISSING_FORMAT, "productClass");
-  String VAL_DATE_MISSING = String.format(MISSING_FORMAT, "valuationDate");
-  String END_DATE_MISSING = String.format(MISSING_FORMAT, "endDate");
-
-  default void checkScheduleIdentifier(String tradeId, String productClass, String riskType, String valuationDate, String endDate) {
-    if (tradeId == null || tradeId.isEmpty()) {
-      throw new IllegalStateException(TRADE_ID_MISSING);
-    } else if (productClass == null || productClass.isEmpty()) {
-      throw new IllegalStateException(PRODUCT_MISSING);
-    } else if (valuationDate == null || valuationDate.isEmpty()) {
-      throw new IllegalStateException(VAL_DATE_MISSING);
-    } else if (endDate == null || endDate.isEmpty()) {
-      throw new IllegalStateException(END_DATE_MISSING);
+    // -------------------- default util methods --------------------
+    default LocalDate getValuationDate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
 
+    default LocalDate getEndDate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default ScheduleProductClass getScheduleProductClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default ScheduleRiskType getScheduleRiskIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    default ScheduleIdentifier getScheduleTradeIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    // --------------------- default check methods -------------------
+    String MISSING_FORMAT = "The %s for this schedule sensitivity was missing (i.e. null or empty)";
+
+    String TRADE_ID_MISSING = String.format(MISSING_FORMAT, "tradeId");
+
+    String PRODUCT_MISSING = String.format(MISSING_FORMAT, "productClass");
+
+    String VAL_DATE_MISSING = String.format(MISSING_FORMAT, "valuationDate");
+
+    String END_DATE_MISSING = String.format(MISSING_FORMAT, "endDate");
+
+    default void checkScheduleIdentifier(String tradeId, String productClass, String riskType, String valuationDate, String endDate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

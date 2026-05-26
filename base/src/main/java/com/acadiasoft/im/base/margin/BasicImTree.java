@@ -19,7 +19,6 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.base.margin;
 
 import com.acadiasoft.im.base.model.imtree.ImTree;
@@ -27,7 +26,6 @@ import com.acadiasoft.im.base.model.imtree.MarginIdentifier;
 import com.acadiasoft.im.base.model.imtree.identifiers.BasicIdentifier;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -35,59 +33,59 @@ import java.util.stream.Collectors;
 
 /**
  * @author joe.peterson
- *
  */
 @SuppressWarnings("unchecked")
 public class BasicImTree implements ImTree<BasicIdentifier, BasicImTree> {
 
-  private static final long serialVersionUID = 1L;
-  private final String level;
-  private final BigDecimal margin;
-  private final String identifier;
-  private final List<BasicImTree> children;
+    private static final long serialVersionUID = 1L;
 
-  @JsonCreator
-  public BasicImTree(@JsonProperty("level") String level, @JsonProperty("label") String label, @JsonProperty("margin") BigDecimal margin,
-      @JsonProperty("children") List<BasicImTree> children) {
-    this.level = level;
-    this.margin = margin;
-    this.identifier = label;
-    this.children = new ArrayList<>(children);
-  }
+    private final String level;
 
-  @SuppressWarnings("rawtypes")
-  public BasicImTree(ImTree<? extends MarginIdentifier, ? extends ImTree> tree) {
-    this.level = tree.getTreeLevel();
-    this.margin = tree.getMargin();
-    this.identifier = tree.getMarginIdentifier().getMarginIdentifier();
-    this.children = tree.getChildren().stream()
-        // FIXME: why does compiler require this cast??? should be redundant...
-        .map(t -> new BasicImTree((ImTree<MarginIdentifier, ImTree>) t)).collect(Collectors.toList());
-  }
+    private final BigDecimal margin;
 
-  @Override
-  public BasicIdentifier getMarginIdentifier() {
-    return new BasicIdentifier(identifier);
-  }
+    private final String identifier;
 
-  @Override
-  public String getIdentifierLabel() {
-    return identifier;
-  }
+    private final List<BasicImTree> children;
 
-  @Override
-  public BigDecimal getMargin() {
-    return margin;
-  }
+    @JsonCreator
+    public BasicImTree(@JsonProperty("level") String level, @JsonProperty("label") String label, @JsonProperty("margin") BigDecimal margin, @JsonProperty("children") List<BasicImTree> children) {
+        this.level = level;
+        this.margin = margin;
+        this.identifier = label;
+        this.children = new ArrayList<>(children);
+    }
 
-  @Override
-  public List<BasicImTree> getChildren() {
-    return new ArrayList<>(children);
-  }
+    @SuppressWarnings("rawtypes")
+    public BasicImTree(ImTree<? extends MarginIdentifier, ? extends ImTree> tree) {
+        this.level = tree.getTreeLevel();
+        this.margin = tree.getMargin();
+        this.identifier = tree.getMarginIdentifier().getMarginIdentifier();
+        this.children = tree.getChildren().stream().// FIXME: why does compiler require this cast??? should be redundant...
+        map(t -> new BasicImTree((ImTree<MarginIdentifier, ImTree>) t)).collect(Collectors.toList());
+    }
 
-  @Override
-  public String getTreeLevel() {
-    return level;
-  }
+    @Override
+    public BasicIdentifier getMarginIdentifier() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public String getIdentifierLabel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public BigDecimal getMargin() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public List<BasicImTree> getChildren() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String getTreeLevel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

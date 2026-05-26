@@ -19,64 +19,68 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
 package com.acadiasoft.im.simm.config;
 
 import com.acadiasoft.im.base.fx.FxRate;
 
 public class DefaultSimmConfig implements SimmConfig {
 
-  private final FxRate fx;
-  private final HoldingPeriod holdingPeriod;
-  private final SimmCalculationType simmCalculationType;
-  private final String calculationCurrency;
-  private final boolean useSingleProductClass;
-  private final boolean countTradesPerLevel;
-  private final boolean enableConcentrationThreshold;
+    private final FxRate fx;
 
-  public DefaultSimmConfig(SimmConfigBuilder builder) {
-    this.holdingPeriod = builder.holdingPeriod();
-    this.simmCalculationType = builder.simmCalculationType();
-    this.calculationCurrency = builder.calculationCurrency();
-    this.useSingleProductClass = builder.useSingleProductClass();
-    this.countTradesPerLevel = builder.countTradesPerLevel();
-    this.enableConcentrationThreshold = builder.enableConcentrationThreshold();
-    this.fx = builder.fxRate();
-  }
+    private final HoldingPeriod holdingPeriod;
 
-  @Override
-  public FxRate fxRate() {
-    return this.fx;
-  }
+    private final SimmCalculationType simmCalculationType;
 
-  @Override
-  public HoldingPeriod holdingPeriod() {
-    return this.holdingPeriod;
-  }
+    private final String calculationCurrency;
 
-  @Override
-  public SimmCalculationType simmCalculationType() {
-    return this.simmCalculationType;
-  }
+    private final boolean useSingleProductClass;
 
-  @Override
-  public String calculationCurrency() {
-    return this.calculationCurrency;
-  }
+    private final boolean countTradesPerLevel;
 
-  @Override
-  public boolean useSingleProductClass() {
-    return this.useSingleProductClass;
-  }
+    private final boolean enableConcentrationThreshold;
 
-  @Override
-  public boolean countTradesPerLevel() {
-    return this.countTradesPerLevel;
-  }
+    public DefaultSimmConfig(SimmConfigBuilder builder) {
+        this.holdingPeriod = builder.holdingPeriod();
+        this.simmCalculationType = builder.simmCalculationType();
+        this.calculationCurrency = builder.calculationCurrency();
+        this.useSingleProductClass = builder.useSingleProductClass();
+        this.countTradesPerLevel = builder.countTradesPerLevel();
+        this.enableConcentrationThreshold = builder.enableConcentrationThreshold();
+        this.fx = builder.fxRate();
+    }
 
-  @Override
-  public boolean enableConcentrationThreshold() {
-    return this.enableConcentrationThreshold;
-  }
+    @Override
+    public FxRate fxRate() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Override
+    public HoldingPeriod holdingPeriod() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public SimmCalculationType simmCalculationType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public String calculationCurrency() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean useSingleProductClass() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean countTradesPerLevel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean enableConcentrationThreshold() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
